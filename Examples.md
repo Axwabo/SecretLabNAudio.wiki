@@ -64,7 +64,7 @@ public static AudioPlayer CloneOutput(this AudioPlayer player, IEnumerable<Vecto
 // create player
 var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerLocation)
     .WithProvider(provider)
-    .CreateOutputs(Config.OtherSpeakerLocations);
+    .CloneOutput(Config.OtherSpeakerLocations);
 ```
 
 ## Lobby Music Player
