@@ -15,6 +15,8 @@ When no samples are read, [the buffer is cleared](#clearbuffer)
 The player reads audio if `IsPaused` is false and the provider is not null, regardless of
 [send engine](#sendengine) or [output monitor](#outputmonitor)
 
+Right before encoding, the samples may be [amplified](#masteramplification) regardless of provider or monitor.
+
 > [!NOTE]
 > When the component is disabled, it will be reset, and the [Destroyed](#destroyed) event will be invoked.
 > This usually happens when the speaker is pooled.
@@ -22,6 +24,26 @@ The player reads audio if `IsPaused` is false and the provider is not null, rega
 > [!TIP]
 > There are various extension methods to set properties on the audio player component.
 > You can chain these methods as they return the `AudioPlayer` itself.
+
+## Execution Sequence
+
+When a packet needs to be processed (at least 480 samples should be read), the method runs as follows,
+repeating until less than 480 samples are needed:
+
+1. Return if `IsPaused` is true or if the `SampleProvider` is null
+2. Read from the provider
+3. If 0 samples were read:
+   - Set `HasEnded` to true
+   - Clear the buffer
+   - Invoke the `OutputMonitor`'s `OnEmpty` method
+   - Invoke the `NoSamplesRead` event
+   - Return
+4. Clear the remainder of the buffer if less than 480 samples were read
+5. Invoke the `OutputMonitor`'s `OnRead` method
+6. Return if the `SendEngine` is null
+7. Amplify the read samples if `MasterAmplification` is not 1
+8. Encode the samples with Opus
+9. Pass the encoded data as an `AudioMessage` to the `SendEngine`
 
 # Instantiation
 
@@ -64,6 +86,17 @@ Defaults to `SendEngine.DefaultEngine`
 An optional [[packet monitor | Monitoring]] that can analyze the outputted samples. `null` by default.
 
 The output monitor (if set) is invoked even if no [send engine](#sendengine) is specified.
+
+## `MasterAmplification`
+
+A volume scalar to multiply the samples by before encoding. The output monitor is not affected by this,
+meaning it'll observe the samples from the provider as if they were not amplified after reading.
+
+This property lets you amplify the volume further without wrapping
+all providers into a `VolumeSampleProvider`
+
+> [!NOTE]
+> This property is different from the volume of the `SpeakerToy` itself.
 
 ## `IsPaused`
 

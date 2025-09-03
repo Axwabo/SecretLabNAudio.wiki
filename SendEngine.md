@@ -2,6 +2,8 @@
 
 The `SendEngine` is a base class for broadcasting `AudioMessage`s.
 
+An `AudioMessage` contains encoded Opus data, it shouldn't be modified.
+
 `SendEngine.Default` broadcasts messages to everyone.
 
 > [!TIP]
@@ -46,3 +48,13 @@ A base engine can be provided, which will determine whether to transform setting
 
 > [!TIP]
 > Use `SpeakerSettings.From(personalization)` to obtain current settings if transforming null (no override).
+
+### PersonalizedSendEngineBase
+
+This is the base class of `LivePersonalizedSendEngine` which allows
+the implementation to override the personalization method.
+
+## VoiceMessageSendEngine
+
+Given a `Player` instance, broadcasts the `AudioMessage`s as `VoiceMessage`s as if the source player was speaking.
+Use the `RoundSummary` voice channel for the source to be audible at all times.

@@ -12,6 +12,8 @@ The buffer's length is the amount of samples that were read, you can operate on 
 Output monitoring is independent of the sample provider. It can be used e.g. for
 [visualizing audio](https://github.com/Axwabo/SecretLabNAudio/blob/main/SecretLabNAudio.Demo/TextVisualizer.cs)
 
+The monitor is not affected by `MasterAmplification`
+
 > [!NOTE]
 > The `ReadOnlySpan` struct can be found in `mscorlib.dll` (server assemblies).
 > Add `<DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>` to your csproj and reference it.
