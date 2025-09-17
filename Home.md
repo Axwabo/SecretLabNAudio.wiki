@@ -85,7 +85,7 @@ get the duration and get/set the position independently of wave format.
 This struct defines the following properties for a `SpeakerToy`
 
 - `IsSpatial` - whether the speaker is 3D (affected by listener position and rotation)
-- `Volume` - the base volume, must be in range 0-1
+- `Volume` - the base volume
 - `MinDistance` - audio is heard at `Volume` to this distance, then begins fading out (doesn't apply to 2D speakers)
 - `MaxDistance` - at this distance and beyond, the speaker becomes inaudible
 

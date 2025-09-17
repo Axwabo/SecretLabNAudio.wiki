@@ -97,6 +97,7 @@ all providers into a `VolumeSampleProvider`
 
 > [!NOTE]
 > This property is different from the volume of the `SpeakerToy` itself.
+> It can be used to always amplify audio, allowing for easier [[personalization | Personalization]]
 
 ## `IsPaused`
 
@@ -137,3 +138,12 @@ Sets the remaining time to 0 and clears the [provider](#sampleprovider)'s buffer
 ## `Destroy`
 
 Destroys the game object, removing the speaker and all of its components (including the audio player).
+
+# Exception Handling
+
+If the provider throws an exception, it is logged with Unity's logger.
+The player treats this state as if no samples were read.
+
+You can find Unity logs in the LocalAdmin logs directory:
+- Linux: `.config/SCP Secret Laboratory/LocalAdminLogs/<port>`
+- Windows: `%appdata%/SCP Secret Laboratory/LocalAdminLogs/<port>`
