@@ -23,13 +23,6 @@ SCP:SL's voice chat expects 48000 Hz mono.
 
 The `ISampleProvider` interface is a minimal abstraction layer provided by NAudio.
 
-It defines a wave format and an `int Read(float[] buffer, int offset, int count)` method.
-
-When `Read` is called, it tries to fill the buffer with the amount of requested samples.
-
-The method returns the read sample count, which can signal that the provider ended
-by returning 0 or an amount less than requested (e.g. there isn't enough data available).
-
 SecretLabNAudio v2 introduced the `IAudioProcessor` interface that extends this,
 simplifying resource disposal for the user.
 

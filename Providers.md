@@ -1,66 +1,50 @@
-# Providers
+# ISampleProvider
 
-SecretLabNAudio.Core includes some `ISampleProvider` classes for convenience.
+This is a minimal interface that allows essentially limitless ways to create
+or process samples.
 
-## LoopingWaveProvider
+It defines a wave format and an `int Read(float[] buffer, int offset, int count)` method.
 
-Loops the given `WaveStream`
+> [!TIP]
+> See also: [[digital audio basics | Digital-Audio]]
 
-## BufferedSampleProvider
+When `Read` is called, it tries to fill the buffer with the amount of requested samples.
 
-Uses a `PlaybackBuffer` and reads as much data as possible into the buffer when `Read` is called.
+The method returns the read sample count, which can signal that the provider ended
+by returning 0 or an amount less than requested (e.g. there isn't enough data available).
 
-## PlaybackBufferSampleProvider
+SecretLabNAudio v2 introduced [audio processors](#iaudioprocessor),
+which are an extension of the `ISampleProvider` and `IDisposable` interface.
+It's recommended to use audio processors when possible to avoid resource
+management issues.
 
-Exposes methods to read & write from a `PlaybackBuffer`
+# IAudioProcessor
 
-## RawSourceSampleProvider
+An interface that combines `ISampleProvider` and `IDisposable`
 
-Reads data from a float array.
-This array is stored in a private field, but the caller may modify it
-if they have a reference to the array passed to the constructor.
+Some built-in implementations are: `Mixer` `AudioQueue` `StreamAudioProcessor`
 
-The `Copy` method creates a new `RawSourceSampleProvider` that references the original array.
-This way, different providers can seek to different positions without reallocating the entire array.
+When a class implementing this interface is disposed, it should release
+all resources used by it. Use the `ProcessorLayer` record to define
+"child" processors (similar to `Mixer`)
+that specify whethet to dispose of the specific resource.
 
-## LoopingRawSampleProvider
+> [!TIP]
+> See also: [[streaming music | Streaming]]
 
-Loops the given `RawSourceSampleProvider`
+Use the `ProcessorChain` to stack "effects" (such as pitch, speed, etc.)
+while preserving access to the original source.
 
-## SampleProviderQueue
+The original sources are exposed to let callers seek, or change the
+loop property via extension methods. It also lets consumers
+inspect the chain and see each step.
 
-Exposes methods to enqueue & dequeue providers from a queue, and reads from them sequentially.
+## Built-In Processors
 
-# From NAudio
+- `StreamAudioProcessor` encapsulates a `WaveStream`
+- `Mixer` combines the output of multiple sample providers, as if they were playing at once
+- `AudioQueue` plays the next provider when the current one ends
+- `SampleProviderWrapper` encapsulates an `ISampleProvider` and an optional `IDiposable`
+- `ProcessorChain` allows for different layers to be added to a provider
 
-Some important sample providers contained in `NAudio.Core` are:
-
-- `MixingSampleProvider` - combines multiple inputs into one
-- `ConcatenatingSampleProvider` - sequentially plays the given providers
-- `VolumeSampleProvider` - sets the volume
-- `OffsetSampleProvider` - has multiple properties:
-    - `DelayBy` - silence to insert before playing the source
-    - `SkipOver` - time to discard from the beginning of the source
-    - `Take` - limits the maximum samples to read from the source
-    - `LeadOut` - time of appended silence at the end
-
-# Extension Methods
-
-## NAudio
-
-- `ToSampleProvider(IWaveProvider)`
-- `FollowedBy(ISampleProvider, ISampleProvider)` - concats two providers
-
-## SecretLabNAudio
-
-- `ToPlayerCompatible(ISampleProvider)` - mixes down and resamples for `AudioPlayer` compatibility (if required)
-- `MixWith(ISampleProvider, ISampleProvider)` - mixes two inputs.
-  The first input is returned if it's a `MixingSampleProvider` - a new mixer is created otherwise
-- `Buffer(ISampleProvider, double)` - creates a `BufferedSampleProvider`
-- `Queue(ISampleProvider, ISampleProvider)` - uses the first or creates a new `SampleProviderQueue`
-- `Volume(ISampleProvider, float)` - uses the original or creates a new `VolumeSampleProvider`
-
-- `ToPlayerCompatible(IWaveProvider)` - converts to a sample provider and calls `ToPlayerCompatible`
-- `Loop(WaveStream)` - creates a `LoopingWaveProvider`
-- `ReadPlayerCompatibleSamples(WaveStream, bool)` - reads the stream into a player-compatible `RawSourceSampleProvider` 
-- `ReadSamples(WaveStream, bool)` - reads the samples into a `RawSourceSampleProvider` with the original format
+# 
