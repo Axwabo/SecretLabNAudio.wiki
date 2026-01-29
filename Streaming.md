@@ -28,7 +28,7 @@ AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
 > provider if the file couldn't be processed.
 
 > [!TIP]
-> See also: [[format readers | Formats]] [file extension methods](#extensions)
+> See also: [[format readers | Formats]] [file extension methods](#extensions) [[short clips | Short-Clips]]
 
 For granular control over the stream, use the `CreateStreamProcessor`
 or the `TryCreateStreamProcessor` class

@@ -6,3 +6,23 @@ or choose the full `SecretLabNAudio` installation.
 
 The `AudioReaderFactoryManager` class holds the factories used to create
 `WaveStream`s based on file extensions. You can register your own factories.
+
+# Custom Factories
+
+Implement the `IAudioReaderFactory` interface and pass an instance to
+`AudioReaderFactoryManager.RegisterFactory` with the file type.
+
+The `IAudioReaderFactory` defines methods to create `WaveStream`s and/or `ISampleProvider`s, given a path or a `Stream`
+
+Both methods return an `AudioReaderFactoryResult` which has an implicit conversion
+from a `WaveStream` that sets the provider using `ToSampleProvider`
+
+```csharp
+public AudioReaderFactoryResult FromPath(string path) => new WaveFileReader(path);
+// is the same as
+public AudioReaderFactoryResult FromPath(string path) 
+{
+    var reader =  new WaveFileReader(path);
+    return new AudioReaderFactoryResult(reader, reader.ToSampleProvider());
+}
+```
