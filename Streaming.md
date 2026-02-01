@@ -4,6 +4,7 @@ When playing longer audio files (e.g. music), avoid loading
 the entire file into memory.
 
 SecretLabNAudio provides helper methods and classes to make streaming easy.
+An adequate reader is created which reads samples as requested.
 
 Use the `UseFile` extension method on an `AudioPlayer` to have it play a given file.
 Sample conversion is handled automatically; the file can be of any

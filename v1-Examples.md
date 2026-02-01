@@ -1,5 +1,9 @@
 # Examples
 
+> [!CAUTION]
+> This page is for v1 of SecretLabNAudio.
+> [[v2 guide | Home]]
+
 > [!IMPORTANT]
 > Make sure to dispose of audio resources when you're done using them.
 > You can invoke the dispose method manually, or use the `DisposeOnDestroy` extension method

@@ -1,5 +1,9 @@
 # File Reading
 
+> [!CAUTION]
+> This page is for v1 of SecretLabNAudio.
+> [[v2 guide | Home]]
+
 > [!IMPORTANT]
 > Do not keep long audio files in memory. Stream them from the disk instead.
 

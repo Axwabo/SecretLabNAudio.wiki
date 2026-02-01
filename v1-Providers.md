@@ -1,5 +1,9 @@
 # Providers
 
+> [!CAUTION]
+> This page is for v1 of SecretLabNAudio.
+> [[v2 guide | Home]]
+
 SecretLabNAudio.Core includes some `ISampleProvider` classes for convenience.
 
 ## LoopingWaveProvider
