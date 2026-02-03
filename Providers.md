@@ -24,11 +24,6 @@ An interface that combines `ISampleProvider` and `IDisposable`
 
 Some built-in implementations are: `Mixer` `AudioQueue` `StreamAudioProcessor`
 
-When a class implementing this interface is disposed, it should release
-all resources used by it. Use the `ProcessorLayer` record to define
-"child" processors (similar to `Mixer`)
-that specify whethet to dispose of the specific resource.
-
 > [!TIP]
 > See also: [[streaming music | Streaming]]
 
@@ -39,12 +34,18 @@ The original sources are exposed to let callers seek, or change the
 loop property via extension methods. It also lets consumers
 inspect the chain and see each step.
 
+When a class implementing this interface is disposed, it should release
+all resources used by it. Use the `ProcessorLayer` record to define
+"child" processors (similar to `Mixer`)
+that specify whether to dispose of the specific resource.
+
 ## Built-In Processors
 
 - `StreamAudioProcessor` encapsulates a `WaveStream`
 - `Mixer` combines the output of multiple sample providers, as if they were playing at once
 - `AudioQueue` plays the next provider when the current one ends
+- `ProcessorChain` allows for different layers to be added to a provider (volume, pitch, etc.)
 - `SampleProviderWrapper` encapsulates an `ISampleProvider` and an optional `IDiposable`
-- `ProcessorChain` allows for different layers to be added to a provider
 
-# 
+# NAudio Providers
+
