@@ -1,0 +1,31 @@
+# Getting Started
+
+- 🌟 [[Home | Home]]
+- 🎼 [[Digital Audio Basics | Digital-Audio]]
+- 👋 [[Examples | Examples]]
+- 📦 [[Supported Formats | Formats]]
+- ⬆️ [[Migrating from v1 | Migration-Guide]]
+
+# Playing Audio
+
+- 🔊 [[AudioPlayer | AudioPlayer]]
+- 💾 [[Short Clips | Short-Clips]]
+- 💿 [[Streaming From Disk | Streaming]]
+
+# Advanced
+
+- 🔌 [[Sample Providers | Providers]]
+- ♻️ [[Pooling | Pooling]]
+- 📩 [[SendEngines | SendEngine]]
+- 🎧 [[Personalizing Speakers | Personalization]]
+- 📊 [[Monitoring Output | Monitoring]]
+
+# v1 Guides
+
+> [!CAUTION]
+> v1 will be out of support soon.
+
+- [[Home | v1-Home]]
+- [[Examples | v1-Examples]]
+- [[Sample Providers | v1-Providers]]
+- [[File Reading | File-Reading]]

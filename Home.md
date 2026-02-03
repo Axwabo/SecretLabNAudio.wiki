@@ -17,7 +17,7 @@ It can be used to analyze audio, e.g. for visualization.
 > [!TIP]
 > If you're not familiar with digital audio processing, check out [[this page | Digital-Audio]]
 >
-> See also: [[creating an AudioPlayer | AudioPlayer]] [[short clips | Short-Clips]] [[streaming music | Streaming]]
+> See also: [[creating an AudioPlayer | AudioPlayer]] [[short clips | Short-Clips]] [[streaming from disk | Streaming]]
 
 ## ISampleProvider
 
