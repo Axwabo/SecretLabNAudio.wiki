@@ -7,6 +7,9 @@ or choose the full `SecretLabNAudio` installation.
 The `AudioReaderFactoryManager` class holds the factories used to create
 `WaveStream`s based on file extensions. You can register your own factories.
 
+> [!TIP]
+> See the [README](https://github.com/Axwabo/SecretLabNAudio?tab=readme-ov-file#installation) for installation steps.
+
 # Custom Factories
 
 Implement the `IAudioReaderFactory` interface and pass an instance to
