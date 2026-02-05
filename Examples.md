@@ -41,22 +41,16 @@ public static void PlayMusicOneShot(Vector3 position, string path)
 
 ## Multiple Speakers
 
-Simply create a `SpeakerToy` with the same controller ID as the `AudioPlayer` to mirror its output.
-The speaker(s) can be placed anywhere, and they can even have different settings.
+When cloning the player's output, SpeakerToys are rented from the [[pool | Pooling]]
+
+Each speaker can have different [[settings | Home#SpeakerSettings]] while they play the same audio.
+
+> [!TIP]
+> See also: [[groups | Groups]]
 
 ```csharp
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
-using SecretLabNAudio.Core.Pools;
-using UnityEngine;
-
-public static AudioPlayer CloneOutput(this AudioPlayer player, IEnumerable<Vector3> positions)
-{
-    var settings = SpeakerSettings.From(player);
-    foreach (var position in positions)
-        SpeakerToyPool.Rent(player.Id, settings, null, position);
-    return player;
-}
 
 // create player
 var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerLocation)
@@ -65,6 +59,10 @@ var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerL
 ```
 
 ## Lobby Music Player
+
+> [!CAUTION]
+> Do **not** use null-conditional operators (`.?`) with Unity objects.
+> [Why?](https://discussions.unity.com/t/simple-question-about-null-conditional-operator/756002/5)
 
 ```csharp
 using System;
@@ -83,7 +81,7 @@ public sealed class LobbyMusic : Plugin
     public override string Description => "Plays a song in the lobby";
     public override string Author => "Author";
     public override Version Version => GetType().Assembly.GetName().Version;
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(1, 1, 5);
 
     private AudioPlayer? _player;
 
@@ -110,6 +108,7 @@ public sealed class LobbyMusic : Plugin
 
     private void StopAudio()
     {
+        // do not use null-conditional operators (.?) with Unity objects
         if (_player != null)
             _player.Destroy();
     }

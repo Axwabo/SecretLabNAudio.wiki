@@ -11,6 +11,7 @@
 - 🔊 [[AudioPlayer | AudioPlayer]]
 - 💾 [[Short Clips | Short-Clips]]
 - 💿 [[Streaming From Disk | Streaming]]
+- 🎛️ [[Speaker Groups | Groups]]
 
 # Advanced
 
