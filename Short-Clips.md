@@ -8,14 +8,35 @@ it's best to use short clips instead of [[streaming | Streaming]] them.
 Reading and seeking is faster when audio files are in memory.
 
 The `ShortClipCache` class stores these clips after [loading](#loading-short-clips) them.
+Lookups are case-insensitive (will match regardless of case).
 
 Extension methods help to play the clips back.
 
-- `UseShortClip` replaces the `AudioPlayer`'s `SampleProvider` with the clip
-- `MixShortClip` adds a clip to the player's [[Mixer | AudioPlayer#mixing]]
-
 The `ClipName` struct can be implicitly be converted from a string,
 so you can pass a string to methods that have this parameter.
+
+- `UseShortClip` replaces the `AudioPlayer`'s `SampleProvider` with the clip
+- `MixShortClip` adds a clip to the [[player's Mixer | AudioPlayer#mixing]]
+
+<details>
+<summary>
+Example
+</summary>
+
+```csharp
+// load clip(s) in Enable
+// the file name without the extension will be the clip's name
+ShortClipCache.AddFromFile("/path/to/clip.wav");
+ShortClipCache.AddFromFile("/path/to/clip2.wav");
+
+// play the clips
+AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
+    .UseShortClip("clip", 0.8f) // 80% volume
+    .EnqueueShortClip("clip2") // plays after clip.wav
+    .PoolOnEnd();
+```
+
+</details>
 
 > [!TIP]
 > See also: [[supported file formats | Formats]]
