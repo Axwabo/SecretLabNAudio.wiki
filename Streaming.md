@@ -17,7 +17,8 @@ Example
 
 ```csharp
 AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
-    .UseFile("/path/to/file.wav");
+    .UseFile("/path/to/file.wav")
+    .PoolOnEnd();
 ```
 
 </details>
@@ -38,13 +39,13 @@ to create a processor that can be used in other processors even.
 # Extensions
 
 The `MixFile` and `MixFileSafe` extensions add the file input to the
-player's [[mixer | Mixer]]
+[[player's mixer | AudioPlayer#mixing]]
 
 Most streaming-related extension methods include a volume and a loop,
 or a `ModifyChain` parameter.
 
-If you want to play a file after another, use the `EnqueueFile` or `EnqueueFile`
-extension methods to add them to the [[AudioQueue | AudioQueue]]
+If you want to play a file after another, use the `EnqueueFile` or `EnqueueFileSafe`
+extension methods to add them to the [[player's queue | AudioPlayer#queueing]]
 
 > [!TIP]
 > See also: [[processor chains | ProcessorChain]]
