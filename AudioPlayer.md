@@ -3,7 +3,7 @@
 To play audio, [create](#instantiation) an `AudioPlayer` and use extension methods (e.g. `UseFile` or `UseShortClip`)
 to specify what it should play. The AudioPlayer is always attached to a speaker.
 
-Most extension methods return the player itself, so you can chain the calls (builder pattern).
+Most extension methods return the player itself, so you can chain calls (builder pattern).
 
 > [!TIP]
 > See also: [[supported formats | Formats]] [[short clips | Short-Clips]]
