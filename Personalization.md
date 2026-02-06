@@ -11,9 +11,15 @@ Settings are cleared when the speaker is [[pooled | Pooling]]
 
 You can access per-player settings by using the indexer: `personalization[player]`
 
-Add the `SpeakerPersonalization` component to a `SpeakerToy` to configure different settings per player:
+Add the `SpeakerPersonalization` component to a `SpeakerToy` to configure different settings per player.
+
+<details>
+<summary>Add Empty Personalization</summary>
+
 
 ```csharp
+using SecretLabNAudio.Core.Extensions;
+
 speaker.AddPersonalization();
 
 speaker.WithPersonalization(personalization => 
@@ -22,10 +28,12 @@ speaker.WithPersonalization(personalization =>
 });
 ```
 
-The above extension methods can be used on [[audio players | AudioPlayer]]
+The above extension methods can be used on [[audio players | AudioPlayer]] and `SpeakerToy`s.
+
+</details>
 
 > [!TIP]
-> See also: [[live personalized send engine | SendEngine#livepersonalizedsendengine]]
+> See also: [[example | Examples#personalization]] [[live personalized send engine | SendEngine#livepersonalizedsendengine]]
 
 # Methods
 

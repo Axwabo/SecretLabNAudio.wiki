@@ -22,32 +22,44 @@ avoid disposing of resources yourself.
 [[Audio processors | Providers#IAudioProcessor]] and the [[AudioPlayer | AudioPlayer]] encapsulate resources, and automatically dispose of them.
 This means that you no longer need to store the `WaveStream` when playing files.
 
----
+<details>
+<summary>v2 code</summary>
 
 ```csharp
-// v2 code
-public void Play(string path) => player.UseFile(path);
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+
+private AudioPlayer _player;
+
+public void Play(string path) => _player.UseFile(path);
 ```
+
+</details>
 
 <details>
 <summary>v1 code</summary>
 
 ```csharp
+using NAudio.Wave;
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.FileReading;
+
 private WaveStream? _stream;
+
+private AudioPlayer _player;
 
 public void Play(string path)
 {
     _stream?.Dispose():
     _stream = null;
-    player.SampleProvider = null;
+    _player.SampleProvider = null;
     _stream = CreateAudioReader.Stream(path);
-    player.WithProvider(_stream);
+    _player.WithProvider(_stream);
 }
 ```
 
 </details>
-
----
 
 If you still want to manage an audio resource yourself, pass `isOwned: false`
 to methods that this the parameter.

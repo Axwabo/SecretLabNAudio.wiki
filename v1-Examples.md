@@ -21,7 +21,7 @@ Example list:
 > Check out the [demo](https://github.com/Axwabo/SecretLabNAudio/blob/main/SecretLabNAudio.Demo)
 > to see examples of custom sample providers.
 >
-> See also: [[providers | Providers]] and [[file reading | v1-File-Reading]]
+> See also: [[providers | v1-Providers]] and [[file reading | v1-File-Reading]]
 
 ## Music Playback
 

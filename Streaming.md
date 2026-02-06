@@ -3,7 +3,7 @@
 When playing longer audio files (e.g. music), avoid loading
 the entire file into memory.
 
-SecretLabNAudio provides helper methods and classes to make streaming easy.
+SecretLabNAudio provides methods and classes to make streaming easy.
 An adequate reader is created which reads samples as requested.
 
 Use the `UseFile` extension method on an `AudioPlayer` to have it play a given file.
@@ -11,14 +11,15 @@ Sample conversion is handled automatically; the file can be of any
 sample rate, and can even be stereo.
 
 <details>
-<summary>
-Example
-</summary>
+<summary>Example</summary>
 
 ```csharp
-AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
-    .UseFile("/path/to/file.wav")
-    .PoolOnEnd();
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+
+AudioPlayer.Create(SpeakerSettings.GloballyAudible)
+    .UseFile("/path/to/music.wav")
+    .DestroyOnEnd();
 ```
 
 </details>
@@ -37,6 +38,10 @@ or the `TryCreateStreamProcessor` class
 to create a processor that can be used in other processors even.
 
 # Extensions
+
+The extension methods for `AudioPlayer`s automatically
+downmix and resample the file, no need to
+convert to `48000 Hz mono Ogg Vorbis`
 
 The `MixFile` and `MixFileSafe` extensions add the file input to the
 [[player's mixer | AudioPlayer#mixing]]

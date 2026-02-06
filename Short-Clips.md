@@ -20,20 +20,41 @@ so you can pass a string to methods that have this parameter.
 - `EnqueueShortClip` plays the clip after the previous input ([[queues | AudioPlayer#queueing]] it)
 
 <details>
-<summary>
-Example
-</summary>
+<summary>Example</summary>
+
+Register clips when your plugin loads.
+
+If you have to dynamically load clips on a specific event,
+there might be some lag due to reading files to the end.
 
 ```csharp
-// load clip(s) in Enable
+using SecretLabNAudio.Core.FileReading;
+
 // the file name without the extension will be the clip's name
 ShortClipCache.AddFromFile("/path/to/clip.wav");
 ShortClipCache.AddFromFile("/path/to/clip2.wav");
 
-// play the clips
+// custom clip name
+ShortClipCache.AddFromFile("/path/to/clip3.wav", "CustomName");
+
+// keep the file extension
+ShortClipCache.AddFromFile(("/path/to/clip4.wav", false));
+// same as above
+ShortClipCache.AddFromFile(new ClipName("/path/to/clip4.wav", false));
+```
+
+Play the clips one by one:
+
+```csharp
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
+
 AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
     .UseShortClip("clip", 0.8f) // 80% volume
     .EnqueueShortClip("clip2") // plays after clip.wav
+    .EnqueueShortClip("customName") // plays after clip2.wav
+    .EnqueueShortClip(("clip4.wav", false)) // plays after clip3.wav
     .PoolOnEnd();
 ```
 

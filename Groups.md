@@ -14,9 +14,15 @@ and choose whether to return speakers to the pool or destroy them altogether.
 <summary>Example</summary>
 
 ```csharp
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
+using UnityEngine;
+
 AudioPlayerPool.Rent(SpeakerSettings.Default, position: Vector3.up * 300)
     .UseFile("/path/to/music.wav")
-    .CloneOutput(new Vector3(10, 300, 0), new Vector3(-10, 300, 0)) // 2 extra speakers
+    // 2 extra speakers
+    .CloneOutput(new Vector3(10, 300, 0), new Vector3(-10, 300, 0))
     .PoolOnEnd();
 ```
 
@@ -32,6 +38,9 @@ on `AudioPlayer`s and `SpeakerToy`s provide information about the group.
 
 This class stores the controller and children.
 It cannot be instantiated by the consumer, use extension methods to create them.
+
+When a child is added to the group, its `ControllerId` will be set to
+that of the group's controller.
 
 When the controller is destroyed, the `IsDestroyed` property will be set to true.
 After this, the instance cannot be used, and will throw an `ObjectDisposedException`

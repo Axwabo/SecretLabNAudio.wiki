@@ -21,6 +21,9 @@ Both methods return an `AudioReaderFactoryResult` which has an implicit conversi
 from a `WaveStream` that sets the provider using `ToSampleProvider`
 
 ```csharp
+using NAudio.Wave;
+using SecretLabNAudio.Core.FileReading;
+
 public AudioReaderFactoryResult FromPath(string path) => new WaveFileReader(path);
 // is the same as
 public AudioReaderFactoryResult FromPath(string path) 
