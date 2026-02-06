@@ -11,7 +11,7 @@
 - 🔊 [[AudioPlayer | AudioPlayer]]
 - 💾 [[Short Clips | Short-Clips]]
 - 💿 [[Streaming From Disk | Streaming]]
-- 🎛️ [[Speaker Groups | Groups]]
+- 👑️ [[Speaker Groups | Groups]]
 
 # Advanced
 
@@ -20,6 +20,12 @@
 - 📩 [[SendEngines | SendEngine]]
 - 🎧 [[Personalizing Speakers | Personalization]]
 - 📊 [[Monitoring Output | Monitoring]]
+
+## Audio Processors
+
+- ⏭️ [[AudioQueue | AudioQueue]]
+- 🎶 [[Mixer | Mixer]]
+- 🎛️ [[ProcessorChain | ProcessorChain]]
 
 # v1 Guides
 
