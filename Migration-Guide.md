@@ -78,6 +78,10 @@ Several `AudioPlayer` extension methods have been removed in favor of processors
 | RemoveAllMixerInput     | `RemoveMixerInpupts`           |
 | RemoveMixerInputsByName | `RemoveNamedMixerInputs`       |
 | AddMixerShortClip       | `MixShortClipAnonymous`        |
+| WithProvider            | See [below](#withprovider)     |
+| Buffer                  | Create a `ProcessorChain`      |
+| ProviderAs              | `ImmediateProviderAs`          |
+| DisposeOnDestroy        | Use an audio processor         |
 
 ## WithProvider
 
@@ -91,7 +95,22 @@ call the `WithUnmanagedProvider` method.
 
 - `LoopingRawSampleProvider` - the `RawSourceSampleProvider` now has a `Loop` property
 - `LoopingWaveProvider` - use the `StreamAudioProcessor` with `Loop = true`
-- While `SampleProviderQueue` isn't obsolete, you prefer the `AudioQueue`
+- While `SampleProviderQueue` isn't obsolete, prefer the `AudioQueue`
+
+# (Re)moved Provider Extensions
+
+> [!TIP]
+> Instead of manually creating nested providers, prefer the
+> [[ProcessorChain | ProcessorChain]] or other audio processors.
+
+The methods in `SampleProviderExtensions` and `WaveProviderExtensions` have been
+moved to `SecretLabNAudio.Core.Extensions.Providers.NonProcessorExtensions`
+in order to prevent ambiguous matches when using the `Extensions` namespace.
+
+If you still need to use the old methods, create a:
+
+- `BufferedSampleProvider` instead of `Buffer(double)`
+- `SampleProviderQueue` and call `Enqueue` instead of `Queue(ISampleProvider)`
 
 # Examples
 
