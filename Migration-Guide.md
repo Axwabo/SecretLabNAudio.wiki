@@ -8,6 +8,10 @@ See the below headings for details.
 > [!TIP]
 > For example changes, see [this section](#examples)
 
+> [!TIP]
+> It's recommended to upgrade your project to C# 14 to use extension properties.
+> Set the `<LangVersion>` property in your csproj.
+
 # No More Manual Disposal
 
 It's important to close the file handle when you no longer use the resource.

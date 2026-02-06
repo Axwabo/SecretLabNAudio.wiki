@@ -3,6 +3,10 @@
 Welcome to the **SecretLabNAudio** wiki!
 This project is not affiliated with, nor is endorsed by [NAudio](https://github.com/naudio)
 
+> [!TIP]
+> It's recommended to use C# 14 or above to use extension properties.
+> Set the `<LangVersion>` property in your csproj.
+
 # Core Concepts
 
 For audio playback, SecretLabNAudio reads from an [ISampleProvider](#isampleprovider) to play audio in real time.

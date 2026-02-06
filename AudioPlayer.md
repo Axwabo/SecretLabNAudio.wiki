@@ -1,0 +1,180 @@
+# AudioPlayer
+
+To play audio, [create](#instantiation) an `AudioPlayer` and use extension methods (e.g. `UseFile` or `UseShortClip`)
+to specify what it should play. The AudioPlayer is always attached to a speaker.
+
+Most extension methods return the player itself, so you can chain the calls (builder pattern).
+
+> [!TIP]
+> See also: [[supported formats | Formats]] [[short clips | Short-Clips]]
+> [[streaming from disk | Streaming]] [[groups | Groups]] [mixing](#mixing) [queueing](#queueing)
+> [[personalization | Personalization]] [[pooling | Pooling]]
+
+For more granular control, use [[audio processors | Providers#IAudioProcessor]] or
+a custom [[ISampleProvider | Providers]]
+
+# How It Works
+
+Audio samples are provided by a [sample provider](#sampleprovider)
+
+The player keeps track of how many packets need to be sent using `Time.deltaTime`
+
+At a stable 60 TPS, this means 1-2 packets every frame. 1 packet is 480 samples.
+When no samples are read, [the buffer is cleared](#clearbuffer)
+
+The player reads audio if `IsPaused` is false and the provider is not null, regardless of
+[send engine](#sendengine) or [output monitor](#outputmonitor)
+
+Right before encoding, the samples may be [amplified](#masteramplification) regardless of provider or monitor.
+
+> [!NOTE]
+> When the component is disabled, it will be reset, and the [Destroyed](#destroyed) event will be invoked.
+> This usually happens when the speaker is [[pooled | Pooling]]
+
+## Execution Sequence
+
+When a packet needs to be processed (at least 480 samples should be read), the method runs as follows,
+repeating until less than 480 samples are needed:
+
+1. Return if `IsPaused` is true or if the `SampleProvider` is null
+2. Read from the provider
+3. If 0 samples were read:
+   - Set `HasEnded` to true
+   - Clear the buffer
+   - Invoke the `OutputMonitor`'s `OnEmpty` method
+   - Invoke the `NoSamplesRead` event
+   - Return
+4. Clear the remainder of the buffer if less than 480 samples were read
+5. Invoke the `OutputMonitor`'s `OnRead` method
+6. Return if the `SendEngine` is null
+7. Amplify the read samples if `MasterAmplification` is not 1
+8. Encode the samples with Opus
+9. Pass the encoded data as an `AudioMessage` to the `SendEngine`
+
+# Instantiation
+
+You can obtain an audio player by calling:
+
+- `AudioPlayerPool.Rent` - recommended method, read more [[here | Pooling]]
+- `AudioPlayer.Create`
+- the `AddAudioPlayer` extension method on a `SpeakerToy`
+
+# Properties
+
+## `SampleProvider`
+
+This is the interface which provides audio samples. May be null.
+
+When changing the provider, the current one (if set) may be disposed automatically.
+See: [OwnsProvider](#ownsprovider)
+
+The `OwnsProvider` property is set to whether the new provider is an `IAudioProcessor`
+when changing the provider.
+
+> [!IMPORTANT]
+> The provider (if not null) must have a wave format matching the following criteria:
+> - 48000 Hz sample rate
+> - mono (1 channel)
+> - IEEEFloat encoding
+>
+> Use the `WithProvider` extension method to automatically downmix & resample to the correct format.
+
+## `OwnsProvider`
+
+Whether to dispose of the `SampleProvider` when it's changed, and when the
+player is pooled/destroyed.
+
+This property is automatically set when the `SampleProvider` changes.
+
+## `Speaker`
+
+The `SpeakerToy` this component is attached to (read-only).
+
+## `SendEngine`
+
+The [[send engine | SendEngine]] that will be used to broadcast audio messages.
+Set to `null` to disable encoding and broadcasting.
+
+Defaults to `SendEngine.DefaultEngine`
+
+## `OutputMonitor`
+
+An optional [[packet monitor | Monitoring]] that can analyze the outputted samples. `null` by default.
+
+The output monitor (if set) is invoked even if no [send engine](#sendengine) is specified.
+
+## `MasterAmplification`
+
+A volume scalar to multiply the samples by before encoding. The output monitor is not affected by this,
+meaning it'll observe the samples from the provider as if they were not amplified after reading.
+
+This property lets you amplify the volume further without wrapping
+all providers into a `VolumeSampleProvider`
+
+> [!NOTE]
+> This property is different from the volume of the `SpeakerToy` itself.
+> It can be used to always amplify audio, allowing for easier [[personalization | Personalization]]
+
+## `IsPaused`
+
+When set to true, the player will pause, no updates will be performed.
+
+## `HasEnded`
+
+`true` if the playback has finished during the previous update (fewer samples were read than requested).
+
+> [!NOTE]
+> This value is not updated if the player is [paused](#ispaused) or if the [provider](#sampleprovider) is null.
+
+## `Id`
+
+Gets or sets the controller ID of the speaker.
+If multiple speakers share the same ID, audio from the player will be heard from each of them.
+
+# Events
+
+## `NoSamplesRead`
+
+Invoked when the [provider](#sampleprovider) reads 0 samples.
+
+Before the event is invoked, [HasEnded](#hasended) is set to true, the [buffer is cleared](#clearbuffer),
+and the [monitor](#outputmonitor)'s `OnEmpty` method is called.
+
+## `Destroyed`
+
+Invoked when the component is destroyed.
+The event also gets called when the component is disabled (when the speaker is pooled).
+
+# Methods
+
+## `ClearBuffer`
+
+Sets the remaining time to 0 and clears the [single input](#single-input)'s buffer if it's a `BufferedSampleProvider`
+
+## `Destroy`
+
+Destroys the game object, removing the speaker and all of its components (including the audio player).
+
+# Exception Handling
+
+If the provider throws an exception, it is logged with Unity's logger.
+The player treats this state as if no samples were read.
+
+You can find Unity logs in the LocalAdmin logs directory:
+- Linux: `~/.config/SCP Secret Laboratory/LocalAdminLogs/<port>`
+- Windows: `%appdata%/SCP Secret Laboratory/LocalAdminLogs/<port>`
+
+# Advanced
+
+## Extracting Providers
+
+Several extension methods and properties
+
+### Single Input
+
+The single mixer input may be the [sample provider](#sampleprovider) itself
+depending on the type requested.
+
+If the [provider](#sampleprovider) is an [[IAudioProcessor | Providers#IAudioProcessor]]
+
+- 
