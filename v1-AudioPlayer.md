@@ -1,5 +1,9 @@
 # AudioPlayer
 
+> [!CAUTION]
+> This page is for v1 of SecretLabNAudio.
+> [[v2 guide | Home]]
+
 The `AudioPlayer` component (attached to a `SpeakerToy`) handles audio reading & encoding.
 
 To play the same audio through multiple speakers at once, [create](#instantiation) one `AudioPlayer`
@@ -68,7 +72,7 @@ This is the interface which provides audio samples. May be null.
 > Use the `WithProvider` extension method to automatically downmix & resample to the correct format.
 
 > [!TIP]
-> See also: [[providers | Providers]] and [[reading from files | File-Reading]]
+> See also: [[providers | v1-Providers]] and [[reading from files | v1-File-Reading]]
 
 ## `Speaker`
 

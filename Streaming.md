@@ -43,5 +43,8 @@ player's [[mixer | Mixer]]
 Most streaming-related extension methods include a volume and a loop,
 or a `ModifyChain` parameter.
 
+If you want to play a file after another, use the `EnqueueFile` or `EnqueueFile`
+extension methods to add them to the [[AudioQueue | AudioQueue]]
+
 > [!TIP]
 > See also: [[processor chains | ProcessorChain]]

@@ -27,6 +27,7 @@
 > v1 will be out of support soon.
 
 - [[Home | v1-Home]]
+- [[AudioPlayer | v1-AudioPlayer]]
 - [[Examples | v1-Examples]]
 - [[Sample Providers | v1-Providers]]
 - [[File Reading | File-Reading]]
