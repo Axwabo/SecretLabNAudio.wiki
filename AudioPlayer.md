@@ -131,6 +131,15 @@ When set to true, the player will pause, no updates will be performed.
 Gets or sets the controller ID of the speaker.
 If multiple speakers share the same ID, audio from the player will be heard from each of them.
 
+See also: [[grouping speakers | Groups]]
+
+## `AlwaysRead`
+
+`true` by default.
+
+When disabled, the provider will be set to null when it reaches the end.
+
+
 # Events
 
 ## `NoSamplesRead`
@@ -166,15 +175,55 @@ You can find Unity logs in the LocalAdmin logs directory:
 
 # Advanced
 
+The `Mixer` takes precedence over the `AudioQueue` if using both of them.
+See below.
+
+## Mixing
+
+Use the [[Mixer | Mixer]] play multiple sources via a single `AudioPlayer`
+
+Extension methods make using the mixer easier, e.g. `MixFile` `MixShortClip`
+
+To create an empty `Mixer`, call `UseMixer()` and pass `keepInputs: false`
+
+You can also add inputs via a delegate passed to the `UseMixer` extension method.
+
+To get the current `Mixer` instance, use the `Mixer` extension property.
+
+> [!CAUTION]
+> The `UseMixer` and its consuming methods will replace the [provider](#sampleprovider)
+> unless it's already a [[Mixer | Mixer]]
+
+To remove sources from the mixer, call an extension method.
+
+> [!NOTE]
+> Calling an AudioPlayer extension method to remove a mixer input
+> will do nothing if the [provider](#sampleprovider) is not a `Mixer`
+
+## Queueing
+
+To play back sources one after another, use an [[AudioQueue | AudioQueue]]
+
+Extension methods make it easier, e.g. `EnqueueFile` `EnqueueShortClip`
+
+To get the current `AudioQueue` instance, use the `Queue` extension property.
+
+> [!CAUTION]
+> The `UseQueue` method will replace the [provider](#sampleprovider) with
+> a new `AudioQueue` if the [single input](#single-input) is not an `AudioQueue`
+
 ## Extracting Providers
 
-Several extension methods and properties
+Several extension methods and properties help get an underlying provider if needed.
 
 ### Single Input
 
 The single mixer input may be the [sample provider](#sampleprovider) itself
 depending on the type requested.
 
-If the [provider](#sampleprovider) is an [[IAudioProcessor | Providers#IAudioProcessor]]
+If the [provider](#sampleprovider) is an [[IAudioProcessor | Providers#IAudioProcessor]],
+the return value is based on the following criteria:
 
-- 
+1. `Mixer` with exactly 1 input matching the type: the single mixer input
+2. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
+3. If the above don't match, `default` is returned
