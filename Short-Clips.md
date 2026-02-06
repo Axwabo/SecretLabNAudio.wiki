@@ -17,6 +17,7 @@ so you can pass a string to methods that have this parameter.
 
 - `UseShortClip` replaces the `AudioPlayer`'s `SampleProvider` with the clip
 - `MixShortClip` adds a clip to the [[player's Mixer | AudioPlayer#mixing]]
+- `EnqueueShortClip` plays the clip after the previous input ([[queues | AudioPlayer#queueing]] it)
 
 <details>
 <summary>
