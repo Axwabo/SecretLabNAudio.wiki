@@ -217,7 +217,7 @@ public static void BeepLoop(Vector3 position)
 {
     AudioPlayer.Create(AudioPlayerPool.NextAvailableId, Far, null, position)
         .UseShortClip("beep", true)
-        .WithLivePersonalizedSendEngine((player, _) => 
+        .WithLivePersonalizedSendEngine(static (player, _) => 
     {
         if (Vector3.Distance(player.Position, position) > SpatialRange)
             return null; // default (Far) settings
