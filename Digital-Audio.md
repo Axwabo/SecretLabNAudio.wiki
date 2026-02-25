@@ -73,7 +73,7 @@ to be able to use the samples.
 > Prefer using the [StreamAudioProcessor](#streamaudioprocessor) instead.
 
 > [!TIP]
-> See also: [[file reading | File-Reading]]
+> See also: [[streaming music | Streaming]]
 
 The class defines `CurrentTime` and `TotalTime` properties. These are `TimeSpan` structs which allow you to
 get the duration and get/set the position independently of wave format.
