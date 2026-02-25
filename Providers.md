@@ -22,30 +22,46 @@ management issues.
 
 An interface that combines `ISampleProvider` and `IDisposable`
 
-Some built-in implementations are: `Mixer` `AudioQueue` `StreamAudioProcessor`
-
-> [!TIP]
-> See also: [[streaming music | Streaming]]
-
-Use the `ProcessorChain` to stack "effects" (such as pitch, speed, etc.)
-while preserving access to the original source.
-
-The original sources are exposed to let callers seek, or change the
-loop property via extension methods. It also lets consumers
-inspect the chain and see each step.
+Some built-in implementations are: [[Mixer | Mixer]] [[AudioQueue | AudioQueue]] `StreamAudioProcessor`
 
 When a class implementing this interface is disposed, it should release
 all resources used by it. Use the `ProcessorLayer` record to define
 "child" processors (similar to `Mixer`)
 that specify whether to dispose of the specific resource.
 
+> [!TIP]
+> See also: [[streaming music | Streaming]]
+
+## Intro to ProcessorChain
+
+Use the [[ProcessorChain | ProcessorChain]] to stack "effects" (e.g. pitch, speed, etc.)
+while preserving access to the original source.
+
+The original sources are exposed to let callers seek, or change the
+loop property via extension methods. This also lets consumers
+inspect the chain and see each step.
+
 ## Built-In Processors
 
 - `StreamAudioProcessor` encapsulates a `WaveStream`
-- `Mixer` combines the output of multiple sample providers, as if they were playing at once
-- `AudioQueue` plays the next provider when the current one ends
-- `ProcessorChain` allows for different layers to be added to a provider (volume, pitch, etc.)
+- [[Mixer | Mixer]] combines the output of multiple sample providers, as if they were playing at once
+- [[AudioQueue | AudioQueue]] plays the next provider when the current one ends
+- [[ProcessorChain | ProcessorChain]] allows for different layers to be added to a provider (volume, pitch, etc.)
 - `SampleProviderWrapper` encapsulates an `ISampleProvider` and an optional `IDiposable`
 
 # NAudio Providers
 
+> [!TIP]
+> You can leverage the below providers by using extension methods on a `ProcessorChain`
+
+Some noteworthy NAudio providers are:
+
+- `WdlResamplingSampleProvider` changes the sample rate while retaining quality
+- `StereoToMonoSampleProvider` mixes the channels down to one
+- `VolumeSampleProvider`
+- `OffsetSampleProvider` has multiple properties:
+  - `DelayBy` - silence to insert before playing the source
+  - `SkipOver` - time to discard from the beginning of the source
+  - `Take` - limits the maximum samples to read from the source
+  - `LeadOut` - time of appended silence at the end
+- `SmbPitchShiftingSampleProvider` pitch-shifts the input
