@@ -235,14 +235,44 @@ To get the current `AudioQueue` instance, use the `Queue` extension property.
 
 Several extension methods and properties help get an underlying provider if needed.
 
+The requested provider may be the [sample provider](#sampleprovider) itself
+if it's of the requested type.
+
+The sections below provide some explanation and detail the steps taken
+to check what to return if the [provider](#sampleprovider) is
+an [[IAudioProcessor | Providers#IAudioProcessor]]
+
 ### Single Input
 
-The single mixer input may be the [sample provider](#sampleprovider) itself
-depending on the type requested.
+`SingleInputAs` attempts to get the one and only input in the `Mixer`
 
-If the [provider](#sampleprovider) is an [[IAudioProcessor | Providers#IAudioProcessor]],
-the return value is based on the following criteria:
+Checks:
 
 1. `Mixer` with exactly 1 input matching the type: the single mixer input
 2. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
 3. If the above don't match, `default` is returned
+
+### Source
+
+`SourceAs` attempts to get the original provider as type T.
+This is useful for seeking or looping.
+
+Checks:
+
+1. `ProcessorChain` with `Source` of type T: the source
+2. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
+3. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
+4. `Mixer`: [single input](#single-input) as T
+5. If the above don't match, `default` is returned
+
+### Master
+
+`MasterAs` attempts to get the final provider as type T.
+
+Checks:
+
+1. `ProcessorChain` with `Master` of type T: the master
+2. `ProcessorChain` with an `IAudioProcessor` master: pass the master to step 1
+3. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
+4. `Mixer`: [single input](#single-input) as T
+5. If the above don't match, `default` is returned
