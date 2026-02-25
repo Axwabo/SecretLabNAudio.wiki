@@ -91,7 +91,7 @@ Several `AudioPlayer` extension methods have been removed in favor of processors
 |-------------------------|--------------------------------|
 | AddMixerInput           | `Mix`                          |
 | RemoveMixerInput        | Get the `Mixer`, call `Remove` |
-| RemoveAllMixerInput     | `RemoveMixerInpupts`           |
+| RemoveAllMixerInputs    | `RemoveMixerInpupts`           |
 | RemoveMixerInputsByName | `RemoveNamedMixerInputs`       |
 | AddMixerShortClip       | `MixShortClipAnonymous`        |
 | WithProvider            | See [below](#withprovider)     |
@@ -220,6 +220,7 @@ var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerL
 ```csharp
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
 
 var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerLocation)
     .Use(processor)
@@ -360,7 +361,8 @@ public sealed class LobbyMusic : Plugin
 
 ## Soundtracks
 
-Register the data store on enable:
+<details>
+<summary>Register the data store on enable</summary>
 
 ```csharp
 using LabApi.Events.Arguments.PlayerEvents;
@@ -375,6 +377,8 @@ public override void Enable()
 
 private void OnJoined(PlayerJoinedEventArgs ev) => ev.Player.GetDataStore<SoundtrackStore>();
 ```
+
+</details>
 
 <details>
 <summary>v1 store implementation</summary>
@@ -553,7 +557,7 @@ public static void BeepLoop(Vector3 position)
 {
     AudioPlayer.Create(AudioPlayerPool.NextAvailableId, Far, null, position)
         .UseShortClip("beep", true)
-        .WithLivePersonalizedSendEngine((player, _) => 
+        .WithLivePersonalizedSendEngine(static (player, _) => 
     {
         if (Vector3.Distance(player.Position, position) > SpatialRange)
             return null; // default (Far) settings
