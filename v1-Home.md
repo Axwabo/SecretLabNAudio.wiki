@@ -15,7 +15,7 @@ The [[AudioPlayer | v1-AudioPlayer]] is a component added to a `SpeakerToy` mana
 
 A [[SendEngine | v1-SendEngine]] sends the encoded audio messages to clients.
 
-An [[IAudioPacketMonitor | v1-Monitoring]] can monitor the samples independently of provider or send engine.
+An [[IAudioPacketMonitor | Monitoring]] can monitor the samples independently of provider or send engine.
 It can be used to analyze audio, e.g. for visualization.
 
 ## Digital Audio Basics
