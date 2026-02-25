@@ -43,8 +43,15 @@ repeating until less than 480 samples are needed:
    - Clear the buffer
    - Invoke the `OutputMonitor`'s `OnEmpty` method
    - Invoke the `NoSamplesRead` event
+   - Invoke the `Ended` event if `HasEnded` was previously `false`
+   - Unset the provider if `AlwaysRead` is `false`
    - Return
-4. Clear the remainder of the buffer if less than 480 samples were read
+4. If less than 480 samples were read:
+   - Pad the packet with silence
+   - Set `HasEnded` to true
+   - Clear the buffer
+   - Invoke the `Ended` event if `HasEnded` was previously `false`
+   - Unset the provider if `AlwaysRead` is `false`
 5. Invoke the `OutputMonitor`'s `OnRead` method
 6. Return if the `SendEngine` is null
 7. Amplify the read samples if `MasterAmplification` is not 1
@@ -60,6 +67,17 @@ You can obtain an audio player by calling:
 - the `AddAudioPlayer` extension method on a `SpeakerToy`
 
 # Properties
+
+## `Id`
+
+Gets or sets the controller ID of the speaker.
+If multiple speakers share the same ID, audio from the player will be heard from each of them.
+
+See also: [[grouping speakers | Groups]]
+
+## `Speaker`
+
+The `SpeakerToy` this component is attached to (read-only).
 
 ## `SampleProvider`
 
@@ -77,7 +95,7 @@ when changing the provider.
 > - mono (1 channel)
 > - IEEEFloat encoding
 >
-> Use the `WithProvider` extension method to automatically downmix & resample to the correct format.
+> Use extension methods to automatically downmix & resample to the correct format.
 
 ## `OwnsProvider`
 
@@ -85,10 +103,6 @@ Whether to dispose of the `SampleProvider` when it's changed, and when the
 player is pooled/destroyed.
 
 This property is automatically set when the `SampleProvider` changes.
-
-## `Speaker`
-
-The `SpeakerToy` this component is attached to (read-only).
 
 ## `SendEngine`
 
@@ -126,28 +140,33 @@ When set to true, the player will pause, no updates will be performed.
 > [!NOTE]
 > This value is not updated if the player is [paused](#ispaused) or if the [provider](#sampleprovider) is null.
 
-## `Id`
-
-Gets or sets the controller ID of the speaker.
-If multiple speakers share the same ID, audio from the player will be heard from each of them.
-
-See also: [[grouping speakers | Groups]]
-
 ## `AlwaysRead`
 
 `true` by default.
 
 When disabled, the provider will be set to null when it reaches the end.
+The provider ends if either:
+
+- 0 samples are read
+- less samples are read than requested
 
 
 # Events
 
 ## `NoSamplesRead`
 
-Invoked when the [provider](#sampleprovider) reads 0 samples.
+Invoked every frame when the [provider](#sampleprovider) reads 0 samples.
 
 Before the event is invoked, [HasEnded](#hasended) is set to true, the [buffer is cleared](#clearbuffer),
 and the [monitor](#outputmonitor)'s `OnEmpty` method is called.
+
+This event is invoked before the `Ended` event.
+
+## `Ended`
+
+Invoked when the [HasEnded](#hasended) becomes `true`
+
+This event is **not** invoked if `HasEnded` was true beforehand.
 
 ## `Destroyed`
 
