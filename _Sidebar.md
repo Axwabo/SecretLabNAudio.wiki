@@ -17,7 +17,7 @@
 
 - 🔌 [[Sample Providers | Providers]]
 - ♻️ [[Pooling | Pooling]]
-- 📩 [[SendEngines | SendEngine]]
+- 📨 [[SendEngines | SendEngine]]
 - 🎧 [[Personalizing Speakers | Personalization]]
 - 📊 [[Monitoring Output | Monitoring]]
 
@@ -26,6 +26,13 @@
 - ⏭️ [[AudioQueue | AudioQueue]]
 - 🎶 [[Mixer | Mixer]]
 - 🎛️ [[ProcessorChain | ProcessorChain]]
+
+## FFmpeg
+
+- ▶️ [[Intro to FFmpeg | FFmpeg-Intro]]
+- 📩 [[Installation | FFmpeg-Installation]]
+- 🖇️ [[FFmpegArguments | FFmpegArguments]]
+- 🪝 [[FFmpeg Audio Processors | FFmpeg-Processors]]
 
 # v1 Guides
 
