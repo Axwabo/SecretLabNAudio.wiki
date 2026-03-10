@@ -13,7 +13,7 @@ For audio playback, SecretLabNAudio reads from an [ISampleProvider](#isampleprov
 
 The [[AudioPlayer | v1-AudioPlayer]] is a component added to a `SpeakerToy` managing the reading & encoding of audio.
 
-A [[SendEngine | v1-SendEngine]] sends the encoded audio messages to clients.
+A [[SendEngine | SendEngine]] sends the encoded audio messages to clients.
 
 An [[IAudioPacketMonitor | Monitoring]] can monitor the samples independently of provider or send engine.
 It can be used to analyze audio, e.g. for visualization.
