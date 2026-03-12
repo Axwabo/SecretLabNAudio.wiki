@@ -3,11 +3,13 @@
 Welcome to the **SecretLabNAudio** wiki!
 This project is not affiliated with, nor is endorsed by [NAudio](https://github.com/naudio)
 
+[[Quick start (examples) | Examples]]
+
 > [!IMPORTANT]
 > If you're using v1, see the [[migration guide | Migration-Guide]] on how to upgrade.
 
 > [!TIP]
-> It's recommended to use C# 14 or above to use extension properties.
+> It's recommended to use C# 14 or above to access extension properties.
 > Set the `<LangVersion>` property in your csproj.
 
 # Core Concepts

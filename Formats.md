@@ -10,6 +10,13 @@ The `AudioReaderFactoryManager` class holds the factories used to create
 > [!TIP]
 > See the [README](https://github.com/Axwabo/SecretLabNAudio?tab=readme-ov-file#installation) for installation steps.
 
+| Format             | Pros               | Cons                            |
+|--------------------|--------------------|---------------------------------|
+| `wav`              | Very fast decoding | Large file size                 |
+| `mp3`              | Widely used        | Very slow to decode             |
+| `ogg` (Ogg Vorbis) | Smallest file size | A bit slow to decode            |
+| `aiff`             | Fast decoding      | Large file size, macOS standard |
+
 # Custom Factories
 
 Implement the `IAudioReaderFactory` interface and pass an instance to
