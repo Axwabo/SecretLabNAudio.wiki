@@ -24,7 +24,7 @@ var arguments = new FFmpegArguments()
     // throws on invalid input
     .WithInput("https://download.samplelib.com/mp3/sample-6s.mp3")
     .WithLoopCount(2) // plays 3 times in total
-    .WithVolumeScalar(0.5)
+    .WithVolumeScalar(0.5) // 50% volume
     // output to file
     .WithOutput("/path/to/output.wav");
 
@@ -32,8 +32,8 @@ var arguments2 = new FFmpegArguments
 {
     // initializer does not throw
     Input = "https://download.samplelib.com/mp3/sample-6s.mp3",
-    InputOptions = "-stream_loop 2",
-    OutputOptions = "-af volume=0.5",
+    InputOptions = "-stream_loop 2", // plays 3 times in total
+    OutputOptions = "-af volume=0.5", // 50% volume
     // output to file
     Output = "/path/to/output.wav"
 };
