@@ -54,7 +54,7 @@ AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
 </details>
 
 > [!TIP]
-> See also: [[installing FFmpeg | FFmpeg-Installation]]
+> See also: [[installing FFmpeg | FFmpeg-Installation]] [[adding short clips | FFmpeg-Short-Clips]]
 > [[FFmpeg-based audio processors | FFmpeg-Processors]]
 
 # Argument Building
