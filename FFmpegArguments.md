@@ -43,6 +43,8 @@ var arguments2 = new FFmpegArguments
 
 </details>
 
+`InputOptions` and `OutputOptions` properties are appended as is. Example: `-ss 00:00:01 -t 10s`
+
 > [!IMPORTANT]
 > The `Input` and `Output` properties must be set before building.
 > They may not be whitespace, and may not contain quotation marks (`"`).
