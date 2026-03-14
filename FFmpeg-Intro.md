@@ -1,14 +1,15 @@
 # FFmpeg
 
-[FFmpeg](https://ffmpeg.org/) is a tool to process media files.
+[FFmpeg](https://ffmpeg.org/) is a complete, cross-platform solution to record, convert and stream audio and video.
+
 The `SecretLabNAudio.FFmpeg` module adds FFmpeg-based utilities.
 
 > [!NOTE]
 > The module's beta version is currently on the `ffmpeg` branch.
 
 Using FFmpeg to read a file or a network stream is useful to eliminate
-the time required to decode files in the SCP:SL process.
-However, this introduces the cost of running a separate process,
+the time required to decode streams in the SCP:SL process.
+However, this introduces the cost of starting a separate process,
 which leads to higher memory usage on the machine.
 
 Consider reading from a file with a [[supported format | Formats]]
