@@ -59,7 +59,7 @@ AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
 </details>
 
 > [!TIP]
-> See also: [[supported file formats | Formats]] [[adding with FFmpeg | FFmpeg-Short-Clips]]
+> See also: [[supported file formats | Formats]]
 
 # Loading Short Clips
 
@@ -77,3 +77,5 @@ If you don't want to trim the extensions when adding the file, pass
 
 Pass a `maxDuration` parameter to prevent adding clips longer than a threshold.
 
+> [!TIP]
+> See also: [[adding clips with FFmpeg | FFmpeg-Short-Clips]]
