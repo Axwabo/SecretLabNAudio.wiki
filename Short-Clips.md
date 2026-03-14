@@ -1,7 +1,7 @@
 # Short Clips
 
 > [!IMPORTANT]
-> Do **not** use short clips for long files. [[stream | Streaming]] them instead.
+> Do **not** use short clips for long files. [[Stream | Streaming]] them instead.
 
 When you want to play short sounds (e.g. sound effects),
 it's best to use short clips instead of [[streaming | Streaming]] them.
@@ -38,9 +38,7 @@ ShortClipCache.AddFromFile("/path/to/clip2.wav");
 ShortClipCache.AddFromFile("/path/to/clip3.wav", "CustomName");
 
 // keep the file extension
-ShortClipCache.AddFromFile(("/path/to/clip4.wav", false));
-// same as above
-ShortClipCache.AddFromFile(new ClipName("/path/to/clip4.wav", false));
+ShortClipCache.AddFromFile("/path/to/clip4.wav", false);
 ```
 
 Play the clips one by one:
@@ -54,14 +52,14 @@ AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
     .UseShortClip("clip", 0.8f) // 80% volume
     .EnqueueShortClip("clip2") // plays after clip.wav
     .EnqueueShortClip("customName") // plays after clip2.wav
-    .EnqueueShortClip(("clip4.wav", false)) // plays after clip3.wav
+    .EnqueueShortClip(("clip4.wav", false)) // plays after clip3.wav 
     .PoolOnEnd();
 ```
 
 </details>
 
 > [!TIP]
-> See also: [[supported file formats | Formats]]
+> See also: [[supported file formats | Formats]] [[adding with FFmpeg | FFmpeg-Short-Clips]]
 
 # Loading Short Clips
 
