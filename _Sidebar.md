@@ -32,6 +32,7 @@
 - ▶️ [[Intro to FFmpeg | FFmpeg-Intro]]
 - 📩 [[Installation | FFmpeg-Installation]]
 - 🖇️ [[FFmpegArguments | FFmpegArguments]]
+- 🪈 [[Adding Short Clips | FFmpeg-Short-Clips]]
 - 🪝 [[FFmpeg Audio Processors | FFmpeg-Processors]]
 
 # v1 Guides
