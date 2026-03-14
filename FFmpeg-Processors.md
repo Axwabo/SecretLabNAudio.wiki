@@ -5,7 +5,7 @@
 
 These audio processors read 32-bit floats from FFmpeg's standard output.
 
-To stream live radio for example, pass the URL to the `UseFFmpeg` extension method on an `AudioPlayer` 
+To stream live radio, pass the URL to the `UseFFmpeg` extension method on an `AudioPlayer` 
 
 <details>
 <summary>Example</summary>
@@ -13,7 +13,8 @@ To stream live radio for example, pass the URL to the `UseFFmpeg` extension meth
 ```csharp
 using SecretLabNAudio.FFmpeg.Extensions;
 
-audioPlayer.UseFFmpeg("https://download.samplelib.com/mp3/sample-15s.mp3");
+// radio1.hu
+audioPlayer.UseFFmpeg("https://icast.connectmedia.hu/5201/live.mp3");
 ```
 
 </details>
