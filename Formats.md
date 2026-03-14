@@ -1,11 +1,11 @@
 # File Formats
 
+The `AudioReaderFactoryManager` class holds the factories used to create
+`WaveStream`s based on file extensions. You can register your own factories.
+
 `SecretLabNAudio.Core` itself supports `wav` and `aiff` files.
 To add support for `mp3` and `ogg` containers, install the required modules
 or choose the full `SecretLabNAudio` installation.
-
-The `AudioReaderFactoryManager` class holds the factories used to create
-`WaveStream`s based on file extensions. You can register your own factories.
 
 > [!TIP]
 > See the [README](https://github.com/Axwabo/SecretLabNAudio?tab=readme-ov-file#installation) for installation steps.
@@ -16,6 +16,9 @@ The `AudioReaderFactoryManager` class holds the factories used to create
 | `mp3`              | Widely used        | Very slow to decode             |
 | `ogg` (Ogg Vorbis) | Smallest file size | A bit slow to decode            |
 | `aiff`             | Fast decoding      | Large file size, macOS standard |
+
+> [!TIP]
+> Check out [[FFmpeg | FFmpeg-Intro]] which supports essentially every format.
 
 # Custom Factories
 

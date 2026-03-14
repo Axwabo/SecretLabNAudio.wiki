@@ -25,15 +25,15 @@
 
 - ⏭️ [[AudioQueue | AudioQueue]]
 - 🎶 [[Mixer | Mixer]]
-- 🎛️ [[ProcessorChain | ProcessorChain]]
+- 🎚️️ [[ProcessorChain | ProcessorChain]]
 
 ## FFmpeg
 
-- ▶️ [[Intro to FFmpeg | FFmpeg-Intro]]
+- 🧰 [[Intro to FFmpeg | FFmpeg-Intro]]
 - 📩 [[Installation | FFmpeg-Installation]]
 - 🖇️ [[FFmpegArguments | FFmpegArguments]]
 - 🪈 [[Adding Short Clips | FFmpeg-Short-Clips]]
-- 🪝 [[FFmpeg Audio Processors | FFmpeg-Processors]]
+- 🎛 [[FFmpeg Audio Processors | FFmpeg-Processors]]
 
 # v1 Guides
 
