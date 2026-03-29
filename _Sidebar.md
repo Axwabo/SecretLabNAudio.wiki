@@ -34,6 +34,7 @@
 - 🖇️ [[FFmpegArguments | FFmpegArguments]]
 - 🪈 [[Adding Short Clips | FFmpeg-Short-Clips]]
 - 🎛 [[FFmpeg Audio Processors | FFmpeg-Processors]]
+- 🗜️ [[Caches | FFmpeg-Caches]]
 
 # v1 Guides
 

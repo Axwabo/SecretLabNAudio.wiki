@@ -32,6 +32,7 @@ AudioPlayer.Create(SpeakerSettings.GloballyAudible)
 
 > [!TIP]
 > See also: [[format readers | Formats]] [file extension methods](#extensions) [[short clips | Short-Clips]]
+> [[caching with FFmpeg | FFmpeg-Caches]]
 
 For granular control over the stream, use the `CreateStreamProcessor`
 or the `TryCreateStreamProcessor` class
