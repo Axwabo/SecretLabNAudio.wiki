@@ -44,7 +44,7 @@ using SecretLabNAudio.FFmpeg.Caches;
 using SecretLabNAudio.FFmpeg.Extensions;
 using UnityEngine;
 
-public async Awaitable CacheAndPlay(string path)
+public static async Awaitable CacheAndPlay(string path)
 {
     var (output, error) = await SimpleFileCache.Shared
         .CacheIfUpdatedAsync(path, OptimizeFor.ReadingSpeed);
@@ -86,7 +86,7 @@ public override void Enabled()
 {
     var directory = this.GetConfigDirectory().CreateSubdirectory("Audio");
     var results = SimpleFileCache.Shared
-        .CacheAllUpdatedAsync(directory, OptimizeFor.FileSize)
+        .CacheAllUpdatedAsync(directory.FullName, OptimizeFor.FileSize)
         .GetAwaiter().GetResult(); // blocks the current thread
     var success = results.Count(static e => e.Error is null);
     Logger.Info($"Completed caching of {success}/{results.Length} file(s)");
