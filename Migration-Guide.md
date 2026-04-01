@@ -314,7 +314,6 @@ using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
-using SecretLabNAudio.Core.Pools;
 
 public sealed class LobbyMusic : Plugin
 {
@@ -344,8 +343,7 @@ public sealed class LobbyMusic : Plugin
     {
         var path = Path.Combine(this.GetConfigDirectory().FullName, "lobby.mp3");
         var settings = SpeakerSettings.GloballyAudible with {Volume = 0.2f};
-        _player = AudioPlayer.Create(AudioPlayerPool.NextAvailableId, settings)
-            .UseFile(path, true);
+        _player = AudioPlayer.Create(settings).UseFile(path, true);
     }
 
     private void StopAudio()

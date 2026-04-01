@@ -72,7 +72,6 @@ using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
-using SecretLabNAudio.Core.Pools;
 
 public sealed class LobbyMusic : Plugin
 {
@@ -102,8 +101,7 @@ public sealed class LobbyMusic : Plugin
     {
         var path = Path.Combine(this.GetConfigDirectory().FullName, "lobby.mp3");
         var settings = SpeakerSettings.GloballyAudible with {Volume = 0.2f};
-        _player = AudioPlayer.Create(AudioPlayerPool.NextAvailableId, settings)
-            .UseFile(path, true);
+        _player = AudioPlayer.Create(settings).UseFile(path, true);
     }
 
     private void StopAudio()
@@ -143,7 +141,6 @@ using LabApi.Features.Stores;
 using LabApi.Features.Wrappers;
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
-using SecretLabNAudio.Core.Pools;
 using SecretLabNAudio.Core.SendEngines;
 
 public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
@@ -160,7 +157,6 @@ public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
 
     public SoundtrackStore(Player owner) : base(owner) 
         => _player = AudioPlayer.Create(
-            AudioPlayerPool.NextAvailableId,
             Settings,
             owner.GameObject!.transform  // destroy with the owner
         ).WithSendEngine(new SpecificPlayerSendEngine(owner));
@@ -193,7 +189,6 @@ This example makes the speaker 3D if the player is close to it.
 ```csharp
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
-using SecretLabNAudio.Core.Pools;
 using UnityEngine;
 
 private const float SpatialRange = 10;
@@ -215,7 +210,7 @@ private static readonly SpeakerSettings Far = new()
 
 public static void BeepLoop(Vector3 position)
 {
-    AudioPlayer.Create(AudioPlayerPool.NextAvailableId, Far, null, position)
+    AudioPlayer.Create(Far, null, position)
         .UseShortClip("beep", true)
         .WithLivePersonalizedSendEngine(static (player, _) => 
     {
