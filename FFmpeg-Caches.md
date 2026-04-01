@@ -67,10 +67,10 @@ public static void OnRoundStarted() => CacheAndPlay("/path/to/music.m4a");
 >
 > [Awaitable continuations](https://docs.unity3d.com/6000.3/Documentation/Manual/async-awaitable-continuations.html)
 
+## Cache On Load
+
 > [!CAUTION]
 > **DO NOT** use `.GetAwaiter().GetResult()` after your plugin has loaded.
-
-## Cache On Load
 
 If you need to perform caching during server startup, call `.GetAwaiter().GetResult()`
 to wait for processing to complete.
