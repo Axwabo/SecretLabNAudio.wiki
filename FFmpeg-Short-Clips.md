@@ -18,6 +18,7 @@ C# 14 and later:
 
 ```csharp
 using SecretLabNAudio.Core.FileReading;
+using SecretLabNAudio.FFmpeg;
 using SecretLabNAudio.FFmpeg.Extensions;
 
 // the file name without the extension will be the clip's name
@@ -37,6 +38,7 @@ ShortClipCache.AddWithFFmpeg(
 C# 13 and earlier:
 
 ```csharp
+using SecretLabNAudio.FFmpeg;
 using SecretLabNAudio.FFmpeg.Extensions;
 
 // the file name without the extension will be the clip's name
