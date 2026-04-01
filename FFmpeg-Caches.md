@@ -83,10 +83,10 @@ using UnityEngine;
 public override void Enabled()
 {
     var directory = this.GetConfigDirectory().CreateSubdirectory("Audio");
-    _ = CacheInitial(directory.FullName);
+    _ = CacheInitialAsync(directory.FullName);
 }
 
-private static async Awaitable CacheInitial(string directory)
+private static async Awaitable CacheInitialAsync(string directory)
 {
     var results = await SimpleFileCache.Shared
         .CacheAllUpdatedAsync(directory, OptimizeFor.FileSize);
