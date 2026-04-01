@@ -49,8 +49,8 @@ public static async Awaitable CacheAndPlay(string path)
     var (output, error) = await SimpleFileCache.Shared
         .CacheIfUpdatedAsync(path, OptimizeFor.ReadingSpeed);
     await Awaitable.MainThreadAsync(); // for good measure
-    if (error is null)
-        Logger.Error($"Couldn't cache {path}");
+    if (error is not null)
+        Logger.Error($"Couldn't cache {path}\n{error.ToHumanReadableString()}");
     else
         AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
             .UseFile(output)
@@ -69,26 +69,34 @@ public static void OnRoundStarted() => _ = CacheAndPlay("/path/to/music.m4a");
 
 ## Cache On Load
 
-> [!CAUTION]
-> **DO NOT** use `.GetAwaiter().GetResult()` after your plugin has loaded.
-
-If you need to perform caching during server startup, call `.GetAwaiter().GetResult()`
-to wait for processing to complete.
+Since Unity doesn't support blocking the thread until an `Awaitable` completes,
+you must handle logic asynchronously.
 
 ```csharp
 using System.Linq;
 using LabApi.Loader;
 using SecretLabNAudio.FFmpeg.Caches;
 using SecretLabNAudio.FFmpeg.Extensions;
+using UnityEngine;
 
 // plugin class
 public override void Enabled()
 {
     var directory = this.GetConfigDirectory().CreateSubdirectory("Audio");
-    var results = SimpleFileCache.Shared
-        .CacheAllUpdatedAsync(directory.FullName, OptimizeFor.FileSize)
-        .GetAwaiter().GetResult(); // blocks the current thread
+    _ = CacheInitial(directory.FullName);
+}
+
+private static async Awaitable CacheInitial(string directory)
+{
+    var results = await SimpleFileCache.Shared
+        .CacheAllUpdatedAsync(directory, OptimizeFor.FileSize);
     var success = results.Count(static e => e.Error is null);
-    Logger.Info($"Completed caching of {success}/{results.Length} file(s)");
+    if (success != 0)
+        Logger.Info($"Completed caching of {success}/{results.Length} file(s)");
+    if (success == results.Length)
+        return;
+    Logger.Error(string.Join("\n", results
+        .Select(static e => e.Error?.ToHumanReadableString())
+        .Where(static e => e != null)));
 }
 ```
