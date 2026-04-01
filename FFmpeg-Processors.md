@@ -22,7 +22,6 @@ The above code is the same as:
 ```csharp
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.FFmpeg.Processors;
-using SecretLabNAudio.FFmpeg.Processors;
 
 audioPlayer.Use(AsyncBufferedFFmpegAudioProcessor.CreatePlayerCompatible("https://icast.connectmedia.hu/5201/live.mp3"));
 ```
