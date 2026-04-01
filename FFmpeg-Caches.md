@@ -58,7 +58,7 @@ public static async Awaitable CacheAndPlay(string path)
 }
 
 // event handler
-public static void OnRoundStarted() => CacheAndPlay("/path/to/music.m4a");
+public static void OnRoundStarted() => _ = CacheAndPlay("/path/to/music.m4a");
 ```
 
 > [!TIP]
