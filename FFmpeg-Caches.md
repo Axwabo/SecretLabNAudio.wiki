@@ -100,3 +100,33 @@ private static async Awaitable CacheInitialAsync(string directory)
         .Where(static e => e != null)));
 }
 ```
+
+## Timeout
+
+To limit the amount of time a caching process can take, use a `CancellationTokenSource`
+
+> [!IMPORTANT]
+> Make sure to dispose of the `CancellationTokenSource` by writing a `using` block,
+> or a manual call to `Dispose` in a utility class.
+
+```csharp
+using System;
+using System.Threading;
+using SecretLabNAudio.FFmpeg.Caches;
+using UnityEngine;
+
+public static async Awaitable CacheAsync(string path)
+{
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+    await SimpleFileCache.Shared.CacheAsync(path, OptimizeFor.FileSize, cts.Token);
+}
+
+// is the same as
+
+public static async Awaitable CacheAsync(string path)
+{
+    using var cts = new CancellationTokenSource();
+    cts.CancelAfter(TimeSpan.FromSeconds(5));
+    await SimpleFileCache.Shared.CacheAsync(path, OptimizeFor.FileSize, cts.Token);
+}
+```
