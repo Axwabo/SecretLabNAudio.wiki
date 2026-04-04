@@ -4,9 +4,6 @@
 
 The `SecretLabNAudio.FFmpeg` module adds FFmpeg-based utilities.
 
-> [!NOTE]
-> The module's beta version is currently on the `ffmpeg` branch.
-
 Using FFmpeg to read a file or a network stream is useful to eliminate
 the time required to decode streams in the SCP:SL process.
 However, this introduces the cost of starting a separate process,
