@@ -54,7 +54,13 @@ To "remove" the controller from a group, you must destroy the group.
 > [!CAUTION]
 > If the adding a speaker that's already part of another group, an `InvalidOperationException`
 > will be thrown. Remove the child from its group
-> or destroy the group if the speaker is the group's controller.
+> or ungroup/destroy the group if the speaker is the group's controller.
+
+If you want to disband (get rid of) a group, there are two options:
+
+- `Ungroup` marks the group as destroyed while leaving each speaker as is
+- `Destroy` returns all speakers to the pool, or destroys them altogether
+  - Pass `false` to the `pool` parameter to destroy speakers 
 
 ## SpeakerToy Extensions
 
