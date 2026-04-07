@@ -20,19 +20,19 @@ When the playback ends, the audio player is pooled.
 Pooling counts as destroying (disables the component), so the stream will be disposed.
 
 ```csharp
-using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.Core.Extensions.Processors;
 using SecretLabNAudio.Core.Processors;
 using SecretLabNAudio.Core.Pools;
+using UnityEngine;
 
 public static void PlayMusicOneShot(Vector3 position, string path)
 {
     // if not using C# 14, the line below would use
     // the StreamProcessorExtensions class
-    if (!StreamAudioProcessor.TryCreateFromFile(path, out var processor))
+    if (!StreamAudioProcessor.TryCreateFromFile(path, false, out var processor))
         return;
-    AudioPlayerPool.Rent(SpeakerSettings.Default, null, position)
+    AudioPlayerPool.RentDefault(position)
         // the processor is disposed when the player is pooled/destroyed
         .Use(processor)
         .PoolOnEnd();
@@ -51,6 +51,7 @@ Each speaker can have different [[settings | Home#SpeakerSettings]] while they p
 ```csharp
 using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
 
 // create player
 var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerLocation)
@@ -158,7 +159,7 @@ public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
     public SoundtrackStore(Player owner) : base(owner) 
         => _player = AudioPlayer.Create(
             Settings,
-            owner.GameObject!.transform  // destroy with the owner
+            parent: owner.GameObject!.transform  // destroy with the owner
         ).WithSendEngine(new SpecificPlayerSendEngine(owner));
 
     // no exception; the track won't change if the file isn't readable
@@ -201,18 +202,13 @@ private static readonly SpeakerSettings Near = new()
     Volume = 1
 };
 
-private static readonly SpeakerSettings Far = new()
-{
-    IsSpatial = false,
-    MaxDistance = float.MaxValue,
-    Volume = 0.1f
-};
+private static readonly SpeakerSettings Far = SpeakerSettings.GloballyAudible with {Volume = 0.1f};
 
 public static void BeepLoop(Vector3 position)
 {
-    AudioPlayer.Create(Far, null, position)
+    AudioPlayer.Create(Far, position)
         .UseShortClip("beep", true)
-        .WithLivePersonalizedSendEngine(static (player, _) => 
+        .WithLivePersonalizedSendEngine((player, _) => 
     {
         if (Vector3.Distance(player.Position, position) > SpatialRange)
             return null; // default (Far) settings
