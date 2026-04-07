@@ -2,8 +2,6 @@
 
 Use cases include (but are not limited to) setting volume per player preferences, or environment-based loudness.
 
-The component re-sends personalized settings when the `SpeakerToy`'s default settings are changed.
-
 > [!NOTE]
 > Settings are tied to `Player` instances. You have to manage rejoining players yourself.
 
