@@ -62,7 +62,7 @@ public void Play(string path)
 </details>
 
 If you still want to manage an audio resource yourself, pass `isOwned: false`
-to methods that this the parameter.
+to methods that have this parameter.
 To prevent the `AudioPlayer` from disposing of your provider, set `OwnsProvider` to false,
 or call the `WithUnmanagedProvider` or `WithProviderOwnership` extension methods.
 
@@ -381,10 +381,6 @@ private void OnJoined(PlayerJoinedEventArgs ev) => ev.Player.GetDataStore<Soundt
 <details>
 <summary>v1 store implementation</summary>
 
-> [!NOTE]
-> When the new file does not exist, the current track will still be disposed,
-> potentially causing exceptions in the AudioPlayer.
-
 ```csharp
 using System.IO;
 using LabApi.Features.Stores;
@@ -431,12 +427,12 @@ public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
 
 </details>
 
+> [!NOTE]
+> When the new file does not exist, the current track will still be disposed,
+> potentially causing exceptions in the AudioPlayer.
+
 <details>
 <summary>v2 store implementation</summary>
-
-> [!NOTE]
-> The settings have been extracted to a static field for readability
-> (and also to save a few nanoseconds :3).
 
 ```csharp
 using LabApi.Features.Stores;
@@ -472,6 +468,10 @@ public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
 ```
 
 </details>
+
+> [!NOTE]
+> The settings have been extracted to a static field for readability
+> (and also to save a few nanoseconds :3).
 
 ## Personalization
 
@@ -522,11 +522,11 @@ public static void Beep(Vector3 position)
 
 </details>
 
-<details>
-<summary>v2</summary>
-
 > [!NOTE]
 > In the v1 version, the player isn't created if the clip hasn't been loaded.
+
+<details>
+<summary>v2</summary>
 
 ```csharp
 using SecretLabNAudio.Core;
