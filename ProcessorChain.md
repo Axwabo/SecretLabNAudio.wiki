@@ -30,7 +30,7 @@ ISampleProvider provider = GetProviderSomehow();
 ProcessorChain chain = provider.ToCompatibleChain()
     .Volume(0.5f)
     .Buffer(2d) // read ahead by 2 seconds
-    .Layer(static provider => new SmbPitchShiftingSampleProvider(provider) 
+    .Layer(provider => new SmbPitchShiftingSampleProvider(provider) 
     {
         PitchFactor = 0.5f // one octave down
     });

@@ -90,14 +90,14 @@ private static async Awaitable CacheInitialAsync(string directory)
 {
     var results = await SimpleFileCache.Shared
         .CacheAllUpdatedAsync(directory, OptimizeFor.FileSize);
-    var success = results.Count(static e => e.Error is null);
+    var success = results.Count(e => e.Error is null);
     if (success != 0)
         Logger.Info($"Completed caching of {success}/{results.Length} file(s)");
     if (success == results.Length)
         return;
     Logger.Error(string.Join("\n", results
-        .Select(static e => e.Error?.ToHumanReadableString())
-        .Where(static e => e != null)));
+        .Select(e => e.Error?.ToHumanReadableString())
+        .Where(e => e != null)));
 }
 ```
 
