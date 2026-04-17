@@ -85,3 +85,8 @@ containing all grouped speakers.
 > [!CAUTION]
 > Do not modify groups, and don't remove speakers from a group
 > while enumerating the `SpeakersPerGroup` or `GroupedSpeakers` properties.
+
+> [!TIP]
+> To personalize each speaker in a group, call `AddPersonalizationToAll`
+> on the group, and store the results in a list.
+> Then, you can call personalization methods on the collection.
