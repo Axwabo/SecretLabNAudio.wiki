@@ -7,6 +7,8 @@ Example list:
 - [Lobby Music Plugin](#lobby-music-player)
 - [Soundtracks](#soundtracks)
 - [Personalization](#personalization)
+- [Mixing](#mixing)
+- [Queueing](#queueing)
 
 > [!TIP]
 > Check out the [demo](https://github.com/Axwabo/SecretLabNAudio/blob/main/SecretLabNAudio.Demo)
@@ -216,3 +218,45 @@ public static void BeepLoop(Vector3 position)
     });
 }
 ```
+
+## Mixing
+
+To play multiple sources at once, call one of the `Mix...` extension methods.
+
+```csharp
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+
+AudioPlayer.CreateGlobal()
+    .MixFile("/path/to/first/track.mp3", true, 0.5f) // looped, 50% volume
+    .MixShortClip("SoundEffect", true) // looped, 100% volume
+    .MixFile("/path/to/second/track.ogg"); // plays once, 100% volume
+```
+
+> [!CAUTION]
+> `MixFile` throws if the file was not found, or if its file type is not supported.
+> Use the `MixFileSafe` extension method to skip unreadable files.
+
+> [!NOTE]
+> In this example, the audio player is only destroyed when the round restarts
+> because the first track and the short clip are being looped.
+
+## Queueing
+
+To play source one after another, call one of the `Enqueue...` extension methods.
+The next source will be played when one ends.
+
+```csharp
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
+
+AudioPlayerPool.RentGloballyAudible()
+    .PoolOnEnd() // returns the player even if EnqueueFile threw an exception 
+    .EnqueueFile("/path/to/first/track.mp3")
+    .EnqueueShortClip("SoundEffect")
+    .EnqueueFile("/path/to/second/track.ogg");
+```
+
+> [!CAUTION]
+> `EnqueueFile` throws if the file was not found, or if its file type is not supported.
+> Use the `EnqueueFileSafe` extension method to skip unreadable files.
