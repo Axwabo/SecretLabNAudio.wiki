@@ -12,6 +12,10 @@ See the below headings for details.
 > It's recommended to upgrade your project to C# 14 to use extension properties.
 > Set the `<LangVersion>` property in your csproj.
 
+> [!TIP]
+> To make upgrading easier, temporarily install the `2.0.0-rc.1` version,
+> which contains removed members, but with obsolete messages.
+
 # No More Manual Disposal
 
 It's important to close the file handle when you no longer use the resource.
