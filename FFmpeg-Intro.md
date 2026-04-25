@@ -27,13 +27,12 @@ using SecretLabNAudio.Core.Pools;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.FFmpeg.Extensions;
 
-AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
+AudioPlayerPool.RentGloballyAudible()
     .UseFFmpeg("https://download.samplelib.com/mp3/sample-6s.mp3")
     .PoolOnEnd();
 ```
 
 ```csharp
-using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Pools;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.FFmpeg;
@@ -43,7 +42,7 @@ var arguments = new FFmpegArguments()
     .WithInput("https://download.samplelib.com/mp3/sample-6s.mp3")
     .WithLoopCount(2); // plays 3 times in total
 
-AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
+AudioPlayerPool.RentGloballyAudible()
     .UseFFmpeg(arguments)
     .PoolOnEnd();
 ```

@@ -53,10 +53,10 @@ using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.Core.Pools;
 
-// create player
 var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerLocation)
     .Use(processor)
-    .CloneOutput(Config.OtherSpeakerLocations);
+    .CloneOutput(Config.OtherSpeakerLocations)
+    .PoolOnEnd();
 ```
 
 ## Lobby Music Player

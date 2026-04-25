@@ -14,12 +14,11 @@ and choose whether to return speakers to the pool or destroy them altogether.
 <summary>Example</summary>
 
 ```csharp
-using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.Core.Pools;
 using UnityEngine;
 
-AudioPlayerPool.Rent(SpeakerSettings.Default, position: Vector3.up * 300)
+AudioPlayerPool.RentDefault(Vector3.up * 300)
     .UseFile("/path/to/music.wav")
     // 2 extra speakers
     .CloneOutput(new Vector3(10, 300, 0), new Vector3(-10, 300, 0))

@@ -44,11 +44,10 @@ ShortClipCache.AddFromFile("/path/to/clip4.wav", false);
 Play the clips one by one:
 
 ```csharp
-using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.Core.Pools;
 
-AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
+AudioPlayerPool.RentGloballyAudible()
     .UseShortClip("clip", 0.8f) // 80% volume
     .EnqueueShortClip("clip2") // plays after clip.wav
     .EnqueueShortClip("customName") // plays after clip2.wav

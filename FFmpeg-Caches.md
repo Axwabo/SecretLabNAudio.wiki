@@ -37,7 +37,6 @@ if (SimpleFileCache.Shared.TryGetPath("/path/to/original2.mp3", out var cachedPa
 ## Cache & Play
 
 ```csharp
-using SecretLabNAudio.Core;
 using SecretLabNAudio.Core.Pools;
 using SecretLabNAudio.Core.Extensions;
 using SecretLabNAudio.FFmpeg.Caches;
@@ -52,7 +51,7 @@ public static async Awaitable CacheAndPlay(string path)
     if (error is not null)
         Logger.Error($"Couldn't cache {path}\n{error.ToHumanReadableString()}");
     else
-        AudioPlayerPool.Rent(SpeakerSettings.GloballyAudible)
+        AudioPlayerPool.RentGloballyAudible()
             .UseFile(output)
             .PoolOnEnd();
 }

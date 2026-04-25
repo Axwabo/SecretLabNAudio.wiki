@@ -3,7 +3,7 @@
 Welcome to the **SecretLabNAudio** wiki!
 This project is not affiliated with, nor is endorsed by [NAudio](https://github.com/naudio)
 
-[[Quick start (examples) | Examples]]
+**Quick start: [[examples | Examples]]**
 
 > [!IMPORTANT]
 > If you're using v1, see the [[migration guide | Migration-Guide]] on how to upgrade.
