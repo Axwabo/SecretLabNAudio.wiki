@@ -6,9 +6,7 @@ to specify what it should play. The AudioPlayer is always attached to a speaker.
 Most extension methods return the player itself, so you can chain calls (builder pattern).
 
 > [!TIP]
-> See also: [[supported formats | Formats]] [[short clips | Short-Clips]]
-> [[streaming from disk | Streaming]] [[groups | Groups]] [mixing](#mixing) [queueing](#queueing)
-> [[personalization | Personalization]] [[pooling | Pooling]]
+> See also: [[supported formats | Formats]] and [useful extension members](#extensions)
 
 For more granular control, use [[audio processors | Providers#IAudioProcessor]] or
 a custom [[ISampleProvider | Providers]]
@@ -192,6 +190,32 @@ You can find Unity logs in the LocalAdmin logs directory:
 - Linux: `~/.config/SCP Secret Laboratory/LocalAdminLogs/<port>`
 - Windows: `%appdata%/SCP Secret Laboratory/LocalAdminLogs/<port>`
 
+# Extensions
+
+Some notable extension members are:
+
+- `PoolOnEnd` method (only for use if [[renting | Pooling]] a player)
+- `UseFile` `UseFileSafe` methods (see [[streaming | Streaming]])
+- `UseShortClip` methods (see [[short clips | Short-Clips]])
+- `Mixer` `Queue` properties
+- `MixFile` `MixFileSafe` `MixShortClip` methods (see [mixing](#mixing))
+- `EnqueueFile` `EnqueueFileSafe` `EnqueueShortClip` methods (see [queueing](#queueing))
+- `Loop` method
+- `CurrentTime` `TotalTime` properties
+- `CloneOutput` `CreateGroup` `GetOrCreateGroup` methods (see [[groups | Groups]])
+- `AddPersonalization` (see [[personalization | Personalization]])
+
+Most methods return the AudioPlayer itself, so you can chain calls.
+
+> [!TIP]
+> See also: [[examples | Examples]]
+
+> [!NOTE]
+> The `Loop` extension method only works on [[file streams | Streaming]] and [[short clips | Short-Clips]]
+> (when the [source](#source) is `ILoopable`). It must be called after setting the provider.
+>
+> The `CurrentTime` and `TotalTime` extension properties only work on file streams and short clips
+> (when the [source](#source) is `ISeekable`)
 # Advanced
 
 The `Mixer` takes precedence over the `AudioQueue` if using both of them.

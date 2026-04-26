@@ -243,7 +243,7 @@ AudioPlayer.CreateGlobal()
 
 ## Queueing
 
-To play source one after another, call one of the `Enqueue...` extension methods.
+To play sources one after another, call one of the `Enqueue...` extension methods.
 The next source will be played when one ends.
 
 ```csharp

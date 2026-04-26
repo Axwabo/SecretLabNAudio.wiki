@@ -1,8 +1,8 @@
 # Getting Started
 
-- 🌟 [[Home | Home]]
+- 👋 [[Home | Home]]
 - 🎼 [[Digital Audio Basics | Digital-Audio]]
-- 👋 [[Examples | Examples]]
+- 🌟 [[Examples | Examples]]
 - 📦 [[Supported Formats | Formats]]
 - ⬆️ [[Migrating from v1 | Migration-Guide]]
 
@@ -39,7 +39,7 @@
 # v1 Guides
 
 > [!CAUTION]
-> v1 will be out of support soon.
+> v1 is out of support.
 
 - [[Home | v1-Home]]
 - [[AudioPlayer | v1-AudioPlayer]]
