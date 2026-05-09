@@ -1,6 +1,6 @@
 # Examples
 
-Example list:
+List of practical examples:
 
 - [Music Playback](#music-playback)
 - [Multiple Speakers](#multiple-speakers)
@@ -8,6 +8,7 @@ Example list:
 - [Soundtracks](#soundtracks)
 - [Personalization](#personalization)
 - [Mixing](#mixing)
+- [Playlists](#playlists)
 - [Queueing](#queueing)
 
 > [!TIP]
@@ -16,10 +17,33 @@ Example list:
 > 
 > See also: [[providers | Providers]] [[file reading | Streaming]]
 
-## Music Playback
+# Music Playback
 
 When the playback ends, the audio player is pooled.
 Pooling counts as destroying (disables the component), so the stream will be disposed.
+
+<details>
+<summary>Simple Code</summary>
+
+```csharp
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Pools;
+using UnityEngine;
+
+public static void PlayMusicOneShot(Vector3 position, string path)
+{
+    AudioPlayerPool.RentDefault(position)
+        .PoolOnEnd()
+        .UseFile(path);
+}
+```
+
+</details>
+
+<details>
+<summary>File Readability Check</summary>
+
+This version of the code doesn't create the player if the file is not readable.
 
 ```csharp
 using SecretLabNAudio.Core.Extensions;
@@ -41,14 +65,13 @@ public static void PlayMusicOneShot(Vector3 position, string path)
 }
 ```
 
-## Multiple Speakers
+</details>
+
+# Multiple Speakers
 
 When cloning the player's output, SpeakerToys are rented from the [[pool | Pooling]]
 
 Each speaker can have different [[settings | Home#SpeakerSettings]] while they play the same audio.
-
-> [!TIP]
-> See also: [[groups | Groups]]
 
 ```csharp
 using SecretLabNAudio.Core;
@@ -61,11 +84,19 @@ var player = AudioPlayerPool.Rent(Config.Settings, position: Config.MainSpeakerL
     .PoolOnEnd();
 ```
 
-## Lobby Music Player
+> [!TIP]
+> See also: [[groups | Groups]]
+
+# Lobby Music Player
 
 > [!CAUTION]
 > Do **not** use null-conditional operators (`.?`) with Unity objects.
 > [Why?](https://discussions.unity.com/t/simple-question-about-null-conditional-operator/756002/5)
+
+This is a simple implementation of a music player that plays one file.
+
+<details>
+<summary>Plugin Class</summary>
 
 ```csharp
 using System;
@@ -117,27 +148,12 @@ public sealed class LobbyMusic : Plugin
 }
 ```
 
-## Soundtracks
+</details>
 
-Register the data store on enable:
+# Soundtracks
 
-```csharp
-using LabApi.Events.Arguments.PlayerEvents;
-using LabApi.Events.Handlers;
-using LabApi.Features.Stores;
-
-public override void Enable()
-{
-    CustomDataStoreManager.RegisterStore<SoundtrackStore>();
-    PlayerEvents.Joined += OnJoined;
-}
-
-// force initialization of the store
-private void OnJoined(PlayerJoinedEventArgs ev)
-    => ev.Player.GetDataStore<SoundtrackStore>();
-```
-
-Store implementation:
+<details>
+<summary>Data Store Implementation</summary>
 
 ```csharp
 using LabApi.Features.Stores;
@@ -148,7 +164,7 @@ using SecretLabNAudio.Core.SendEngines;
 
 public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
 {
-    
+
     private static readonly SpeakerSettings Settings = new()
     {
         IsSpatial = false,
@@ -170,7 +186,31 @@ public sealed class SoundtrackStore : CustomDataStore<SoundtrackStore>
 }
 ```
 
-Optionally, define an extension method for the player wrapper:
+</details>
+
+<details>
+<summary>Register Data Store</summary>
+
+```csharp
+using LabApi.Events.Arguments.PlayerEvents;
+using LabApi.Events.Handlers;
+using LabApi.Features.Stores;
+
+public override void Enable()
+{
+    CustomDataStoreManager.RegisterStore<SoundtrackStore>();
+    PlayerEvents.Joined += OnJoined;
+}
+
+// force initialization of the store
+private void OnJoined(PlayerJoinedEventArgs ev)
+    => ev.Player.GetDataStore<SoundtrackStore>();
+```
+
+</details>
+
+<details>
+<summary>Optional Extension Method</summary>
 
 ```csharp
 using LabApi.Features.Stores;
@@ -185,9 +225,15 @@ public static class PlayerExtensions
 }
 ```
 
-## Personalization
+</details>
+
+
+# Personalization
 
 This example makes the speaker 3D if the player is close to it.
+
+<details>
+<summary>Code</summary>
 
 ```csharp
 using SecretLabNAudio.Core;
@@ -219,7 +265,9 @@ public static void BeepLoop(Vector3 position)
 }
 ```
 
-## Mixing
+</details>
+
+# Mixing
 
 To play multiple sources at once, call one of the `Mix...` extension methods.
 
@@ -241,10 +289,35 @@ AudioPlayer.CreateGlobal()
 > In this example, the audio player is only destroyed when the round restarts
 > because the first track and the short clip are being looped.
 
-## Queueing
+# Playlists
+
+The [[LazyPlaylist | LazyPlaylist]] lets you define a list of items to play one after another,
+while allowing for shuffling, and repeating one item or the entire playlist.
+
+```csharp
+using SecretLabNAudio.Core;
+using SecretLabNAudio.Core.Extensions;
+using SecretLabNAudio.Core.Extensions.Processors;
+
+AudioPlayer.CreateGlobal().UsePlaylist(
+    playlist => playlist.RepeatAll()
+        // .AutoShuffle()
+        .AddFile("/path/to/first/track.mp3")
+        .AddShortClip("Jingle")
+        .AddFiles(
+            "/path/to/second/track.wav",
+            "/path/to/third/track.ogg"
+        )
+);
+```
+
+# Queueing
 
 To play sources one after another, call one of the `Enqueue...` extension methods.
 The next source will be played when one ends.
+
+> [!NOTE]
+> Queueing pre-allocates each processor, meaning more resource usage and open file handles.
 
 ```csharp
 using SecretLabNAudio.Core.Extensions;

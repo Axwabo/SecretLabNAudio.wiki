@@ -146,7 +146,7 @@ When disabled, the provider will be set to null when it reaches the end.
 The provider ends if either:
 
 - 0 samples are read
-- less samples are read than requested
+- fewer samples are read than requested
 
 
 # Events
@@ -243,6 +243,24 @@ To remove sources from the mixer, call an extension method.
 > Calling an AudioPlayer extension method to remove a mixer input
 > will do nothing if the [provider](#sampleprovider) is not a `Mixer`
 
+## Playlists
+
+Use the [[LazyPlaylist | LazyPlaylist]] to define a list of items to play, which allows
+for automatic shuffling, and looping either one item or the entire playlist.
+
+To create an empty `LazyPlaylist`, call the `UsePlaylist` extension method.
+
+You can also configure the playlist via a delegate passed to the `UsePlaylist` extension method.
+
+After creating the playlist, `Enqueue...` methods can also be used to add items.
+
+To get the current `LazyPlaylist` instance, use the `Playlist` extension property.
+
+> [!CAUTION]
+> The `UsePlaylist` methods will replace the [provider](#sampleprovider)
+> unless it's already a [[LazyPlaylist | LazyPlaylist]].
+> `Enqueue...` methods default to creating an [[AudioQueue | AudioQueue]] if no playlist is found.
+
 ## Queueing
 
 To play back sources one after another, use an [[AudioQueue | AudioQueue]]
@@ -273,8 +291,10 @@ an [[IAudioProcessor | Providers#IAudioProcessor]]
 Checks:
 
 1. `Mixer` with exactly 1 input matching the type: the single mixer input
-2. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
-3. If the above don't match, `default` is returned
+2. `SampleProviderWrapper` with a source of type T: the source
+3. `SampleProviderWrapper` with an `IAudioProcessor` source: pass the source to step 1
+4. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
+5. If the above don't match, `default` is returned
 
 ### Source
 
@@ -285,9 +305,11 @@ Checks:
 
 1. `ProcessorChain` with `Source` of type T: the source
 2. `ProcessorChain` with an `IAudioProcessor` source: pass the source to step 1
-3. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
-4. `Mixer`: [single input](#single-input) as T
-5. If the above don't match, `default` is returned
+3. `SampleProviderWrapper` with an `IAudioProcessor` source: pass the source to step 1
+4. `SampleProviderWrapper` with a source of type T: the source
+5. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
+6. `Mixer`: [single input](#single-input) as T
+7. If the above don't match, `default` is returned
 
 ### Master
 
@@ -297,6 +319,8 @@ Checks:
 
 1. `ProcessorChain` with `Master` of type T: the master
 2. `ProcessorChain` with an `IAudioProcessor` master: pass the master to step 1
-3. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
-4. `Mixer`: [single input](#single-input) as T
-5. If the above don't match, `default` is returned
+3. `SampleProviderWrapper` with a source of type T: the source
+4. `SampleProviderWrapper` with an `IAudioProcessor` source: pass the source to step 1
+5. `Mixer` with a singular `IAudioProcessor` input: pass the single input to step 1
+6. `Mixer`: [single input](#single-input) as T
+7. If the above don't match, `default` is returned
