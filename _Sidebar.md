@@ -26,6 +26,7 @@
 - ⏭️ [[AudioQueue | AudioQueue]]
 - 🎶 [[Mixer | Mixer]]
 - 🎚️️ [[ProcessorChain | ProcessorChain]]
+- 📋 [[LazyPlaylist | LazyPlaylist]]
 
 ## FFmpeg
 

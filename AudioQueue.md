@@ -9,6 +9,9 @@ You can call the `Next` method at any time to skip the current provider.
 
 Various extension methods exist to enqueue inputs.
 
+> [!TIP]
+> See also: [[LazyPlaylist | LazyPlaylist]]
+
 > [!IMPORTANT]
 > When enqueueing a provider, its `WaveFormat` must match of the `AudioQueue`
 >
