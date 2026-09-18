@@ -69,6 +69,7 @@ convert them to `48000 Hz mono Ogg Vorbis` files.
 - `AddAllFromDirectory` adds all clips from a specific directory
 - `AddAllFromPaths` adds clips of the given paths, with an optional base directory
 - `AddFromFile` loads a single clip
+- `AddFromEmbeddedResource` extracts a [manifest resource](#embedded-resources) from the given assembly
 
 Most methods have a `ClipName` overload - you can pass a string to them directly.
 If you don't want to trim the extensions when adding the file, pass
@@ -78,3 +79,98 @@ Pass a `maxDuration` parameter to prevent adding clips longer than a threshold.
 
 > [!TIP]
 > See also: [[adding clips with FFmpeg | FFmpeg-Short-Clips]]
+
+## Embedded Resources
+
+Embedded resources are used to store assets inside the DLL.
+However, if a consumer wants to modify the assets, they must compile the project themselves.
+For better customizability, consider reading files from a directory.
+
+A plugin's folder structure might look like this:
+
+```
+Assets/
+ - sus.wav 
+ - mogus.ogg
+EventHandlers.cs
+MyPlugin.cs
+MyPlugin.csproj
+```
+
+<details open>
+<summary>Specify resources in the csproj</summary>
+
+```xml
+<ItemGroup>
+    <!-- all wave files directly in the Audio directory -->
+    <EmbeddedResource Include="Audio/*.wav" />
+    <!-- includes nested folders in Assets -->
+    <EmbeddedResource Include="Assets/**.mp3" />
+</ItemGroup>
+<!-- specify files individually -->
+<ItemGroup>
+    <EmbeddedResource Include="Audio/sus.wav" />
+    <EmbeddedResource Include="Audio/mogus.ogg" />
+</ItemGroup>
+```
+
+</details>
+
+This will create embedded resources prefixed with the root namespace + the folder structure joined with `.`
+
+- Root namespace is `MyPlugin`
+- `sus.wav` file in the `Audio` directory
+- Resource name becomes `MyPlugin.Audio.sus.wav`
+
+To add short clips to the cache from embedded resources, use the `AddFromEmbeddedResource`
+or `AddAllFromEmbeddedResources` methods.
+
+<details>
+<summary>Examples</summary>
+
+```csharp
+using SecretLabNAudio.Core.FileReading;
+
+var assembly = typeof(MyPlugin).Assembly;
+
+// attempts to load all readable resources
+// MyPlugin.Audio.sus.wav -> MyPlugin.Audio.sus
+// MyPlugin.Audio.mogus.ogg -> MyPlugin.Audio.mogus
+ShortClipCache.AddAllFromEmbeddedResources(assembly);
+
+// filter by file type (the period is trimmed)
+// MyPlugin.Audio.sus.wav -> MyPlugin.Audio.sus
+ShortClipCache.AddAllFromEmbeddedResources(assembly, "wav");
+
+// specific resource names
+// MyPlugin.Audio.mogus.ogg -> MyPlugin.Audio.sus.ogg
+ShortClipCache.AddFromEmbeddedResource(assembly, "MyPlugin.Audio.mogus.ogg", trimExtension: false);
+```
+
+</details>
+
+> [!TIP]
+> You can customize resource names by setting
+> [ManifestResourceName or LogicalName](https://learn.microsoft.com/en-us/dotnet/core/resources/manifest-file-names)
+
+<details>
+<summary>Omit the namespace and folder structure</summary>
+
+```xml
+<ItemGroup>
+    <!-- automatic mapping -->
+    <EmbeddedResource Include="Audio/*" LogicalName="%(Filename)%(Extension)" /> 
+    <!-- explicit definition -->
+    <EmbeddedResource Include="Audio/sus.wav" LogicalName="sus.wav" />
+</ItemGroup>
+```
+
+Manifest resource names before and after:
+
+| Before                   | After     |
+|--------------------------|-----------|
+| MyPlugin.Audio.sus.wav   | sus.wav   |
+| MyPlugin.Audio.mogus.ogg | mogus.ogg |
+
+
+</details>
