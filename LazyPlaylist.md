@@ -38,9 +38,14 @@ The `RepeatMode` property controls how to loop items.
 
 Call the `Previous` or `Next` method to skip to a different item.
 
+Call `Skip` to skip to the next item. This method returns true if the playlist has now ended (unlike `Next`).
+
 Call `RestartCurrentItem` to seek the current item to the beginning.
 
 Call `RestartPlaylist` to restart the entire playlist.
 
 Call `EndPlaylist` to end the playlist early. In this case, the state will be set to `Ended`
 which means that you have to explicitly call `RestartPlaylist` to begin playback.
+
+Call `Clear` to remove all items and stop playback.
+This method sets the state to `NotStarted` so next additions will restart the playlist automatically.
